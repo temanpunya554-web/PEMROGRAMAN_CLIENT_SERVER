@@ -35,6 +35,7 @@ if (!isset($_SESSION["username"]) || !is_string($_SESSION["username"])) {
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 $transactionStarted = false;
+$createdPhotoPath = null;
 $genderOptions = ["Laki-laki", "Perempuan", "Lainnya"];
 
 try {
@@ -132,6 +133,176 @@ try {
                  UNION ALL
                  SELECT 1 FROM `account_profiles` WHERE `Email` = ? AND `Username` <> ?
                  LIMIT 1";
+
+    // ---------- Membuat akun mahasiswa melalui operator ----------
+    if ($action === "create_mahasiswa") {
+        if (!preg_match('/\A[A-Za-z0-9._-]{3,50}\z/', $targetUsername)) {
+            adminUsersRespond(400, false, "NIM harus 3-50 karakter dan hanya berisi huruf, angka, titik, garis bawah, atau tanda hubung.");
+        }
+        if (!in_array($gender, $genderOptions, true)) {
+            adminUsersRespond(400, false, "Jenis kelamin tidak valid.");
+        }
+
+        $nik = trim($_POST["nik"] ?? "");
+        $country = adminUsersText("country");
+        $province = adminUsersText("province");
+        $regency = adminUsersText("regency");
+        $district = adminUsersText("district");
+        $village = adminUsersText("village");
+        $birthDate = trim($_POST["birth_date"] ?? "");
+        $password = $_POST["password"] ?? "";
+        $passwordConfirm = $_POST["password_confirm"] ?? "";
+
+        if (!preg_match('/\A[0-9]{16}\z/', $nik)) {
+            adminUsersRespond(400, false, "NIK harus terdiri dari tepat 16 digit.");
+        }
+        foreach (
+            [
+                "Negara" => $country,
+                "Provinsi" => $province,
+                "Kabupaten/kota" => $regency,
+                "Kecamatan" => $district,
+                "Desa/kelurahan" => $village,
+            ] as $label => $value
+        ) {
+            if ($value === false || $value === "") {
+                adminUsersRespond(400, false, $label . " wajib diisi dan maksimal 100 karakter.");
+            }
+        }
+
+        $birthDateObject = DateTime::createFromFormat("Y-m-d", $birthDate);
+        if (!$birthDateObject || $birthDateObject->format("Y-m-d") !== $birthDate || $birthDateObject >= new DateTime("today")) {
+            adminUsersRespond(400, false, "Tanggal lahir harus valid dan sebelum hari ini.");
+        }
+        if (!is_string($password) || strlen($password) < 8 || strlen($password) > 72) {
+            adminUsersRespond(400, false, "Kata sandi awal harus terdiri dari 8-72 byte.");
+        }
+        if (!is_string($passwordConfirm) || !hash_equals($password, $passwordConfirm)) {
+            adminUsersRespond(400, false, "Kata sandi awal dan konfirmasinya tidak sama.");
+        }
+
+        if (!isset($_FILES["photo"]) || !is_array($_FILES["photo"])) {
+            adminUsersRespond(400, false, "Foto mahasiswa wajib diunggah.");
+        }
+        $uploadedPhoto = $_FILES["photo"];
+        if ((int) ($uploadedPhoto["error"] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+            adminUsersRespond(400, false, "Foto gagal diunggah. Pastikan ukuran maksimal 3 MB.");
+        }
+        if (
+            !isset($uploadedPhoto["tmp_name"], $uploadedPhoto["size"]) ||
+            !is_string($uploadedPhoto["tmp_name"]) ||
+            !is_uploaded_file($uploadedPhoto["tmp_name"]) ||
+            (int) $uploadedPhoto["size"] > 3 * 1024 * 1024
+        ) {
+            adminUsersRespond(400, false, "Foto wajib diunggah dan ukurannya maksimal 3 MB.");
+        }
+
+        $allowedPhotoTypes = [
+            "image/jpeg" => "jpg",
+            "image/png" => "png",
+            "image/webp" => "webp",
+        ];
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $photoMime = $finfo->file($uploadedPhoto["tmp_name"]);
+        if (!isset($allowedPhotoTypes[$photoMime])) {
+            adminUsersRespond(400, false, "Foto harus berformat JPG, PNG, atau WebP.");
+        }
+
+        if (adminUsersExists($conn, "SELECT 1 FROM `login` WHERE `Username` = ? LIMIT 1", "s", $targetUsername)) {
+            adminUsersRespond(409, false, "NIM sudah digunakan sebagai username.");
+        }
+        if (adminUsersExists(
+            $conn,
+            "SELECT 1 FROM `mahasiswa_profiles` WHERE `NIM` = ? LIMIT 1",
+            "s",
+            $targetUsername
+        )) {
+            adminUsersRespond(409, false, "NIM sudah digunakan akun mahasiswa lain.");
+        }
+        if (adminUsersExists(
+            $conn,
+            "SELECT 1 FROM `mahasiswa_profiles` WHERE `NIK` = ? LIMIT 1",
+            "s",
+            $nik
+        )) {
+            adminUsersRespond(409, false, "NIK sudah digunakan akun mahasiswa lain.");
+        }
+        if (adminUsersExists(
+            $conn,
+            "SELECT 1 FROM `mahasiswa_profiles` WHERE `Email` = ?
+             UNION ALL
+             SELECT 1 FROM `dosen_profiles` WHERE `Email` = ?
+             UNION ALL
+             SELECT 1 FROM `account_profiles` WHERE `Email` = ?
+             LIMIT 1",
+            "sss",
+            $email,
+            $email,
+            $email
+        )) {
+            adminUsersRespond(409, false, "Email sudah digunakan akun lain.");
+        }
+
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+        if ($hashedPassword === false) {
+            throw new RuntimeException("Password hashing failed.");
+        }
+
+        $uploadDirectory = dirname(__DIR__) . DIRECTORY_SEPARATOR . "Uploads" . DIRECTORY_SEPARATOR . "Mahasiswa";
+        if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
+            throw new RuntimeException("Photo directory could not be created.");
+        }
+        $photoFilename = bin2hex(random_bytes(16)) . "." . $allowedPhotoTypes[$photoMime];
+        $createdPhotoPath = $uploadDirectory . DIRECTORY_SEPARATOR . $photoFilename;
+        if (!move_uploaded_file($uploadedPhoto["tmp_name"], $createdPhotoPath)) {
+            $createdPhotoPath = null;
+            throw new RuntimeException("Photo upload could not be saved.");
+        }
+        $photoPath = "Uploads/Mahasiswa/" . $photoFilename;
+
+        mysqli_begin_transaction($conn);
+        $transactionStarted = true;
+
+        $insertLogin = mysqli_prepare(
+            $conn,
+            "INSERT INTO `login` (`Username`, `Password`, `Role`) VALUES (?, ?, 'mahasiswa')"
+        );
+        mysqli_stmt_bind_param($insertLogin, "ss", $targetUsername, $hashedPassword);
+        mysqli_stmt_execute($insertLogin);
+        mysqli_stmt_close($insertLogin);
+
+        $insertProfile = mysqli_prepare(
+            $conn,
+            "INSERT INTO `mahasiswa_profiles`
+             (`Username`, `NIK`, `NIM`, `FullName`, `Email`, `Region`, `Country`, `Province`, `Regency`,
+              `District`, `Village`, `Gender`, `BirthDate`, `PhotoPath`)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        );
+        mysqli_stmt_bind_param(
+            $insertProfile,
+            "ssssssssssssss",
+            $targetUsername,
+            $nik,
+            $targetUsername,
+            $fullName,
+            $email,
+            $province,
+            $country,
+            $province,
+            $regency,
+            $district,
+            $village,
+            $gender,
+            $birthDate,
+            $photoPath
+        );
+        mysqli_stmt_execute($insertProfile);
+        mysqli_stmt_close($insertProfile);
+
+        mysqli_commit($conn);
+        $transactionStarted = false;
+        adminUsersRespond(201, true, "Akun mahasiswa berhasil dibuat tanpa verifikasi email.");
+    }
 
     // ---------- Mengubah mahasiswa ----------
     if ($action === "update_mahasiswa") {
@@ -288,6 +459,9 @@ try {
     if ($transactionStarted) {
         mysqli_rollback($conn);
     }
+    if ($createdPhotoPath !== null && is_file($createdPhotoPath)) {
+        unlink($createdPhotoPath);
+    }
     if ((int) $error->getCode() === 1062) {
         adminUsersRespond(409, false, "Data duplikat: email, NIK, atau NIM sudah dipakai akun lain.");
     }
@@ -296,6 +470,9 @@ try {
 } catch (Throwable $error) {
     if ($transactionStarted) {
         mysqli_rollback($conn);
+    }
+    if ($createdPhotoPath !== null && is_file($createdPhotoPath)) {
+        unlink($createdPhotoPath);
     }
     error_log("Admin users error: " . $error->getMessage());
     adminUsersRespond(500, false, "Data tidak dapat diproses.");

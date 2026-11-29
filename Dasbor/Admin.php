@@ -399,6 +399,7 @@ function renderPercentList($counts)
                 <button type="button" class="admin-tab" data-type="dosen" aria-pressed="false">Dosen</button>
             </div>
             <input type="search" id="user-search" class="admin-search" placeholder="Cari nama, username, email..." aria-label="Cari data akun" />
+            <button type="button" class="home-button" id="add-student-button">Tambah mahasiswa</button>
         </div>
         <p id="user-status" class="admin-status" role="status">Memuat data...</p>
         <div class="attendance-table-wrap">
@@ -598,6 +599,67 @@ function renderPercentList($counts)
 })();
 </script>
 
+<dialog id="create-student-dialog" class="admin-edit-dialog admin-create-dialog">
+    <form id="create-student-form" class="student-profile-form" enctype="multipart/form-data">
+        <h2>Tambah mahasiswa</h2>
+        <p class="admin-notice">Akun yang dibuat operator tidak memerlukan kode verifikasi email. Tetapkan kata sandi awal dan sampaikan kepada mahasiswa melalui jalur yang aman.</p>
+        <div class="admin-form-grid">
+            <label>Nama lengkap
+                <input type="text" name="full_name" maxlength="100" autocomplete="name" required />
+            </label>
+            <label>Email
+                <input type="email" name="email" maxlength="254" autocomplete="email" required />
+            </label>
+            <label>NIM / username
+                <input type="text" name="username" minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]{3,50}" autocomplete="username" required />
+            </label>
+            <label>NIK (16 digit)
+                <input type="text" name="nik" inputmode="numeric" minlength="16" maxlength="16" pattern="[0-9]{16}" required />
+            </label>
+            <label>Jenis kelamin
+                <select name="gender" required>
+                    <option value="">Pilih jenis kelamin</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </label>
+            <label>Tanggal lahir
+                <input type="date" name="birth_date" required />
+            </label>
+            <label>Foto mahasiswa (JPG, PNG, WebP; maks. 3 MB)
+                <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required />
+            </label>
+            <label>Negara
+                <input type="text" name="country" value="Indonesia" maxlength="100" autocomplete="country-name" required />
+            </label>
+            <label>Provinsi
+                <input type="text" name="province" maxlength="100" autocomplete="address-level1" required />
+            </label>
+            <label>Kabupaten/kota
+                <input type="text" name="regency" maxlength="100" autocomplete="address-level2" required />
+            </label>
+            <label>Kecamatan
+                <input type="text" name="district" maxlength="100" required />
+            </label>
+            <label>Desa/kelurahan
+                <input type="text" name="village" maxlength="100" required />
+            </label>
+            <label>Kata sandi awal (minimal 8 karakter)
+                <input type="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required />
+            </label>
+            <label>Ulangi kata sandi awal
+                <input type="password" name="password_confirm" minlength="8" maxlength="72" autocomplete="new-password" required />
+            </label>
+        </div>
+        <p id="create-student-message" class="admin-status" role="status" aria-live="polite"></p>
+        <div class="admin-form-actions">
+            <button type="submit" class="home-button" id="create-student-submit">Buat akun mahasiswa</button>
+            <button type="button" class="room-action lock-action" id="create-student-cancel">Batal</button>
+        </div>
+    </form>
+</dialog>
+
 <dialog id="edit-dialog" class="admin-edit-dialog">
     <form id="edit-form" class="student-profile-form">
         <h2 id="edit-title">Ubah data</h2>
@@ -679,6 +741,11 @@ function renderPercentList($counts)
         const tabs = document.querySelectorAll(".admin-tab");
         const dialog = document.getElementById("edit-dialog");
         const form = document.getElementById("edit-form");
+        const createDialog = document.getElementById("create-student-dialog");
+        const createForm = document.getElementById("create-student-form");
+        const createButton = document.getElementById("add-student-button");
+        const createSubmit = document.getElementById("create-student-submit");
+        const createMessage = document.getElementById("create-student-message");
         const editTitle = document.getElementById("edit-title");
         const editUsername = document.getElementById("edit-username-label");
         const editNote = document.getElementById("edit-note");
@@ -688,6 +755,10 @@ function renderPercentList($counts)
         let currentType = "mahasiswa";
         let rows = [];
         let genderSupported = true;
+
+        function updateCreateButton() {
+            createButton.hidden = currentType !== "mahasiswa";
+        }
 
         function addressOf(row) {
             return [row.Village, row.District, row.Regency, row.Province, row.Country]
@@ -817,6 +888,36 @@ function renderPercentList($counts)
 
         document.getElementById("edit-cancel").addEventListener("click", () => dialog.close());
 
+        createButton.addEventListener("click", () => {
+            createForm.reset();
+            createMessage.textContent = "";
+            createSubmit.disabled = false;
+            createDialog.showModal();
+            createForm.elements.full_name.focus();
+        });
+
+        createForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            createSubmit.disabled = true;
+            createMessage.textContent = "Membuat akun mahasiswa...";
+            const body = new FormData(createForm);
+            body.set("action", "create_mahasiswa");
+            body.set("csrf_token", csrfToken);
+            try {
+                const response = await fetch(apiUrl, { method: "POST", body, headers: { Accept: "application/json" } });
+                const result = await response.json();
+                if (!response.ok || !result.success) throw new Error(result.message);
+                createMessage.textContent = result.message;
+                history.replaceState(null, "", "#data-akun");
+                setTimeout(() => location.reload(), 700);
+            } catch (error) {
+                createMessage.textContent = error.message || "Akun mahasiswa tidak dapat dibuat.";
+                createSubmit.disabled = false;
+            }
+        });
+
+        document.getElementById("create-student-cancel").addEventListener("click", () => createDialog.close());
+
         tabs.forEach((tab) => {
             tab.addEventListener("click", () => {
                 currentType = tab.dataset.type;
@@ -825,11 +926,13 @@ function renderPercentList($counts)
                     other.classList.toggle("is-active", active);
                     other.setAttribute("aria-pressed", String(active));
                 });
+                updateCreateButton();
                 searchBox.value = "";
                 loadRows();
             });
         });
 
+        updateCreateButton();
         searchBox.addEventListener("input", renderTable);
         loadRows();
     })();
