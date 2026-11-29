@@ -4669,3 +4669,219 @@ select {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.home-page:not(.student-app) .navbar {
+  min-height: 78px;
+  padding: 8px clamp(16px, 3vw, 32px);
+}
+
+.home-page:not(.student-app) .navbar > .logo {
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.home-page:not(.student-app) .navbar > .logo .logo-image {
+  width: 172px;
+  height: 86px;
+  flex-basis: 172px;
+}
+
+.home-page:not(.student-app) .nav-actions .nav-button {
+  min-height: 42px;
+}
+
+.community-hero.siakad-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  content: "";
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.5), transparent 82%);
+  pointer-events: none;
+}
+
+.community-hero.siakad-hero .community-hero-inner {
+  min-height: 570px;
+  padding-top: clamp(58px, 8vw, 82px);
+  padding-bottom: clamp(58px, 8vw, 82px);
+}
+
+.community-hero-copy h1 {
+  max-width: 700px;
+  font-size: clamp(42px, 5.2vw, 68px);
+  letter-spacing: -0.045em;
+}
+
+.community-hero-copy > p:not(.home-eyebrow) {
+  max-width: 540px;
+  font-size: clamp(16px, 1.5vw, 18px);
+}
+
+.attendance-visual {
+  transform: rotate(0.5deg);
+}
+
+.feature-card,
+.community-card {
+  isolation: isolate;
+}
+
+.feature-card:focus-within,
+.community-card:focus-within {
+  border-color: var(--siabak-teal);
+}
+
+.login-modal:not(.service-modal) .login-box {
+  width: min(100%, 460px);
+  border-radius: 24px;
+  box-shadow: 0 32px 90px rgba(2, 20, 40, 0.32);
+}
+
+.login-modal:not(.service-modal) .register-box {
+  width: min(100%, 560px);
+}
+
+.login-box input,
+.login-box select {
+  min-height: 48px;
+  border-radius: 12px;
+  background-color: #fbfdff;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.login-box input:focus,
+.login-box select:focus {
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(8, 168, 181, 0.1);
+}
+
+.submit-button,
+.location-button {
+  min-height: 48px;
+  border-radius: 13px;
+  box-shadow: 0 9px 22px rgba(8, 135, 157, 0.16);
+}
+
+.submit-button:hover:not(:disabled),
+.location-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 13px 26px rgba(8, 135, 157, 0.23);
+}
+
+.submit-button:disabled,
+.location-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.text-button {
+  border-radius: 8px;
+}
+
+.text-button:hover {
+  background: rgba(8, 168, 181, 0.08);
+}
+
+@media (min-width: 821px) and (max-width: 1100px) {
+  .home-page:not(.student-app) .navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+  }
+
+  .home-page:not(.student-app) .navbar > .logo .logo-image {
+    width: 148px;
+    height: 74px;
+    flex-basis: 148px;
+  }
+
+  .home-page:not(.student-app) .nav-menu {
+    gap: 14px;
+  }
+
+  .home-page:not(.student-app) .nav-actions {
+    gap: 6px;
+  }
+
+  .home-page:not(.student-app) .nav-actions .nav-button {
+    padding-right: 11px;
+    padding-left: 11px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 820px) {
+  .home-page:not(.student-app) .navbar {
+    min-height: 0;
+  }
+
+  .home-page:not(.student-app) .navbar > .logo .logo-image {
+    width: 150px;
+    height: 75px;
+    flex-basis: 150px;
+  }
+
+  .community-hero.siakad-hero .community-hero-inner {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-page:not(.student-app) .navbar {
+    padding: 8px 12px 10px;
+  }
+
+  .home-page:not(.student-app) .navbar > .logo {
+    font-size: 9px;
+    letter-spacing: 0.07em;
+  }
+
+  .home-page:not(.student-app) .navbar > .logo .logo-image {
+    width: 132px;
+    height: 66px;
+    flex-basis: 132px;
+  }
+
+  .home-page:not(.student-app) .nav-actions .nav-button {
+    min-height: 38px;
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .community-hero-copy h1 {
+    font-size: clamp(36px, 9.5vw, 50px);
+    letter-spacing: -0.04em;
+  }
+
+  .login-modal:not(.service-modal) {
+    align-items: start;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .login-modal:not(.service-modal) .login-box {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 30px 20px 24px;
+    border-radius: 20px;
+  }
+
+  .login-modal:not(.service-modal) .register-box {
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+@media (max-width: 420px) {
+  .home-page:not(.student-app) .navbar > .logo > span {
+    display: none;
+  }
+
+  .home-page:not(.student-app) .navbar > .logo .logo-image {
+    width: 124px;
+    height: 62px;
+    flex-basis: 124px;
+  }
+}
