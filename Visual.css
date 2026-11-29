@@ -2329,6 +2329,27 @@ body {
   margin-bottom: 0;
 }
 
+.admin-create-dialog .admin-country-field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.admin-create-dialog .admin-country-field .form-help {
+  margin: 0;
+}
+
+.admin-create-dialog .admin-location-fields {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-create-dialog .admin-location-fields .form-help {
+  grid-column: 1 / -1;
+}
+
 .admin-toolbar #add-student-button {
   white-space: nowrap;
 }
@@ -2369,6 +2390,10 @@ body {
   .admin-search {
     width: 100%;
     min-width: 0;
+  }
+
+  .admin-create-dialog .admin-location-fields {
+    grid-template-columns: 1fr;
   }
 }
 

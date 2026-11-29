@@ -630,21 +630,53 @@ function renderPercentList($counts)
             <label>Foto mahasiswa (JPG, PNG, WebP; maks. 3 MB)
                 <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required />
             </label>
-            <label>Negara
-                <input type="text" name="country" value="Indonesia" maxlength="100" autocomplete="country-name" required />
-            </label>
-            <label>Provinsi
-                <input type="text" name="province" maxlength="100" autocomplete="address-level1" required />
-            </label>
-            <label>Kabupaten/kota
-                <input type="text" name="regency" maxlength="100" autocomplete="address-level2" required />
-            </label>
-            <label>Kecamatan
-                <input type="text" name="district" maxlength="100" required />
-            </label>
-            <label>Desa/kelurahan
-                <input type="text" name="village" maxlength="100" required />
-            </label>
+            <div class="admin-country-field">
+                <label id="operator-country-label" for="operator-country">Negara</label>
+                <select id="operator-country" name="country" autocomplete="country-name" aria-describedby="operator-country-status" required disabled>
+                    <option value="">Memuat daftar negara...</option>
+                </select>
+                <input id="operator-country-manual" type="text" value="Indonesia" autocomplete="country-name" maxlength="100" aria-describedby="operator-country-status" hidden disabled />
+                <small class="form-help" id="operator-country-status" role="status">Daftar negara sedang dimuat.</small>
+            </div>
+            <div class="admin-location-fields" id="operator-indonesia-location-fields">
+                <label for="operator-province">Provinsi
+                    <select id="operator-province" name="province" autocomplete="address-level1" aria-describedby="operator-location-status" required disabled>
+                        <option value="">Pilih provinsi</option>
+                    </select>
+                </label>
+                <label for="operator-regency">Kabupaten/kota
+                    <select id="operator-regency" name="regency" autocomplete="address-level2" required disabled>
+                        <option value="">Pilih kabupaten/kota</option>
+                    </select>
+                </label>
+                <label for="operator-district">Kecamatan
+                    <select id="operator-district" name="district" required disabled>
+                        <option value="">Pilih kecamatan</option>
+                    </select>
+                </label>
+                <label for="operator-village">Desa/kelurahan
+                    <select id="operator-village" name="village" required disabled>
+                        <option value="">Pilih desa/kelurahan</option>
+                    </select>
+                </label>
+                <small class="form-help" id="operator-location-status" role="status">Daftar wilayah Indonesia sedang dimuat.</small>
+            </div>
+            <div class="admin-location-fields" id="operator-manual-location-fields" hidden>
+                <label for="operator-province-manual">Provinsi/daerah
+                    <input type="text" id="operator-province-manual" name="province" list="operator-international-province-options" autocomplete="address-level1" maxlength="100" required disabled />
+                    <datalist id="operator-international-province-options"></datalist>
+                </label>
+                <label for="operator-regency-manual">Kabupaten/kota
+                    <input type="text" id="operator-regency-manual" name="regency" autocomplete="address-level2" maxlength="100" required disabled />
+                </label>
+                <label for="operator-district-manual">Kecamatan
+                    <input type="text" id="operator-district-manual" name="district" maxlength="100" required disabled />
+                </label>
+                <label for="operator-village-manual">Desa/kelurahan
+                    <input type="text" id="operator-village-manual" name="village" maxlength="100" required disabled />
+                </label>
+                <small class="form-help" id="operator-manual-location-status" role="status"></small>
+            </div>
             <label>Kata sandi awal (minimal 8 karakter)
                 <input type="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required />
             </label>
@@ -714,10 +746,30 @@ function renderPercentList($counts)
     </form>
 </dialog>
 
+<script src="../Wilayah.js?v=20261129"></script>
 <script>
     (() => {
         const csrfToken = <?= json_encode($adminCsrfToken, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         const apiUrl = "../Koneksi/Admin_Users.php";
+        const locationPicker = window.createSiabakLocationPicker({
+            countrySelect: document.getElementById("operator-country"),
+            countryManualInput: document.getElementById("operator-country-manual"),
+            countryLabel: document.getElementById("operator-country-label"),
+            countryStatus: document.getElementById("operator-country-status"),
+            indonesiaLocationFields: document.getElementById("operator-indonesia-location-fields"),
+            manualLocationFields: document.getElementById("operator-manual-location-fields"),
+            locationStatusMessage: document.getElementById("operator-location-status"),
+            manualLocationStatus: document.getElementById("operator-manual-location-status"),
+            provinceSelect: document.getElementById("operator-province"),
+            regencySelect: document.getElementById("operator-regency"),
+            districtSelect: document.getElementById("operator-district"),
+            villageSelect: document.getElementById("operator-village"),
+            manualProvinceInput: document.getElementById("operator-province-manual"),
+            manualRegencyInput: document.getElementById("operator-regency-manual"),
+            manualDistrictInput: document.getElementById("operator-district-manual"),
+            manualVillageInput: document.getElementById("operator-village-manual"),
+            internationalProvinceOptions: document.getElementById("operator-international-province-options"),
+        });
         const columns = {
             mahasiswa: [
                 ["Username", "Username"], ["NIM", "NIM"], ["NIK", "NIK"], ["FullName", "Nama"],
@@ -890,6 +942,7 @@ function renderPercentList($counts)
 
         createButton.addEventListener("click", () => {
             createForm.reset();
+            locationPicker.reset();
             createMessage.textContent = "";
             createSubmit.disabled = false;
             createDialog.showModal();

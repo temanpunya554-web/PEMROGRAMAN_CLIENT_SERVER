@@ -24,28 +24,30 @@ const registerVerificationFields = document.getElementById("register-verificatio
 const registerVerificationCode = document.getElementById("register-verification-code");
 const registerResendCodeButton = document.getElementById("register-resend-code");
 const registerSubmitButton = document.getElementById("register-submit");
-const countrySelect = document.getElementById("register-country");
-const countryManualInput = document.getElementById("register-country-manual");
-const countryStatus = document.getElementById("country-status");
-const indonesiaLocationFields = document.getElementById("indonesia-location-fields");
-const manualLocationFields = document.getElementById("manual-location-fields");
-const locationStatusMessage = document.getElementById("location-status-message");
-const manualLocationStatus = document.getElementById("manual-location-status");
-const provinceSelect = document.getElementById("register-province");
-const regencySelect = document.getElementById("register-regency");
-const districtSelect = document.getElementById("register-district");
-const villageSelect = document.getElementById("register-village");
-const manualProvinceInput = document.getElementById("register-province-manual");
-const manualRegencyInput = document.getElementById("register-regency-manual");
-const manualDistrictInput = document.getElementById("register-district-manual");
-const manualVillageInput = document.getElementById("register-village-manual");
-const internationalProvinceOptions = document.getElementById("international-province-options");
 const locationButton = document.getElementById("get-location");
 const clearLocationButton = document.getElementById("clear-location");
 const locationStatus = document.getElementById("location-status");
 const latitudeInput = document.getElementById("register-latitude");
 const longitudeInput = document.getElementById("register-longitude");
-const countryStateCache = new Map();
+const locationPicker = window.createSiabakLocationPicker({
+	countrySelect: document.getElementById("register-country"),
+	countryManualInput: document.getElementById("register-country-manual"),
+	countryLabel: document.querySelector('label[for="register-country"]'),
+	countryStatus: document.getElementById("country-status"),
+	indonesiaLocationFields: document.getElementById("indonesia-location-fields"),
+	manualLocationFields: document.getElementById("manual-location-fields"),
+	locationStatusMessage: document.getElementById("location-status-message"),
+	manualLocationStatus: document.getElementById("manual-location-status"),
+	provinceSelect: document.getElementById("register-province"),
+	regencySelect: document.getElementById("register-regency"),
+	districtSelect: document.getElementById("register-district"),
+	villageSelect: document.getElementById("register-village"),
+	manualProvinceInput: document.getElementById("register-province-manual"),
+	manualRegencyInput: document.getElementById("register-regency-manual"),
+	manualDistrictInput: document.getElementById("register-district-manual"),
+	manualVillageInput: document.getElementById("register-village-manual"),
+	internationalProvinceOptions: document.getElementById("international-province-options"),
+});
 
 async function sendRegistrationRequest(formData) {
 	const controller = new AbortController();
@@ -63,297 +65,6 @@ async function sendRegistrationRequest(formData) {
 		window.clearTimeout(timeout);
 	}
 }
-
-async function fetchLocationData(url, options = {}) {
-	const controller = new AbortController();
-	const timeout = window.setTimeout(() => controller.abort(), 12000);
-
-	try {
-		const response = await fetch(url, {
-			...options,
-			signal: controller.signal,
-			headers: { Accept: "application/json", ...options.headers },
-		});
-		if (!response.ok) {
-			throw new Error(`Permintaan data lokasi gagal (${response.status}).`);
-		}
-
-		return await response.json();
-	} finally {
-		window.clearTimeout(timeout);
-	}
-}
-
-async function loadCountries() {
-	try {
-		const result = await fetchLocationData("https://countriesnow.space/api/v0.1/countries/iso");
-		if (result.error || !Array.isArray(result.data)) {
-			throw new Error("Format daftar negara tidak valid.");
-		}
-
-		const countries = result.data
-			.filter((country) => typeof country.name === "string" && country.name.trim() !== "")
-			.sort((first, second) => first.name.localeCompare(second.name, "id"));
-		if (countries.length === 0) {
-			throw new Error("Daftar negara kosong.");
-		}
-
-		if (!countries.some((country) => country.name.toLocaleLowerCase("id") === "indonesia")) {
-			throw new Error("Indonesia tidak tersedia pada daftar negara.");
-		}
-
-		countrySelect.replaceChildren(new Option("Pilih negara", ""));
-		countries.forEach((country) => {
-			countrySelect.add(new Option(country.name, country.name));
-		});
-		countrySelect.value = countries.find((country) => country.name.toLocaleLowerCase("id") === "indonesia").name;
-		countrySelect.disabled = false;
-		countryStatus.textContent = `${countries.length} negara tersedia.`;
-		configureLocationFields(countrySelect.value);
-	} catch {
-		countrySelect.disabled = true;
-		countrySelect.removeAttribute("name");
-		countrySelect.id = "register-country-select";
-		countryManualInput.id = "register-country";
-		countryManualInput.name = "country";
-		countryManualInput.disabled = false;
-		countryManualInput.hidden = false;
-		countryStatus.textContent = "Daftar negara tidak dapat dimuat. Indonesia dipilih sebagai nilai awal; kamu dapat mengubahnya.";
-		configureLocationFields(countryManualInput.value);
-	}
-}
-
-function resetLocationSelect(select, placeholder) {
-	select.replaceChildren(new Option(placeholder, ""));
-	select.disabled = true;
-}
-
-function populateLocationSelect(select, entries, placeholder) {
-	const options = entries
-		.filter((entry) => typeof entry.code === "string" && typeof entry.name === "string" && entry.name.trim() !== "")
-		.map((entry) => {
-			const option = new Option(entry.name, entry.name);
-			option.dataset.code = entry.code;
-			return option;
-		});
-	select.replaceChildren(new Option(placeholder, ""), ...options);
-	select.disabled = options.length === 0;
-	return options.length;
-}
-
-async function fetchIndonesianRegions(path) {
-	const result = await fetchLocationData(`https://www.emsifa.com/api-wilayah-indonesia/api/${path}`);
-	if (!Array.isArray(result)) {
-		throw new Error("Format data wilayah Indonesia tidak valid.");
-	}
-	return result
-		.filter((region) => typeof region.id === "string" && typeof region.name === "string")
-		.map((region) => ({ code: region.id, name: region.name }));
-}
-
-function clearManualLocationInputs() {
-	[manualProvinceInput, manualRegencyInput, manualDistrictInput, manualVillageInput].forEach((input) => {
-		input.value = "";
-	});
-	internationalProvinceOptions.replaceChildren();
-}
-
-function enableManualLocationFields(message) {
-	indonesiaLocationFields.hidden = true;
-	manualLocationFields.hidden = false;
-	[provinceSelect, regencySelect, districtSelect, villageSelect].forEach((select) => {
-		select.disabled = true;
-	});
-	[manualProvinceInput, manualRegencyInput, manualDistrictInput, manualVillageInput].forEach((input) => {
-		input.disabled = false;
-	});
-	clearManualLocationInputs();
-	manualLocationStatus.textContent = message;
-}
-
-async function loadInternationalProvinces(country) {
-	manualLocationStatus.textContent = `Memuat saran provinsi/daerah untuk ${country}...`;
-	if (countryStateCache.has(country)) {
-		populateLocationSelect(
-			internationalProvinceOptions,
-			countryStateCache.get(country).map((name) => ({ code: name, name })),
-			""
-		);
-		manualLocationStatus.textContent = "Saran provinsi/daerah tersedia. Kabupaten/kota, kecamatan, dan desa diisi manual.";
-		return;
-	}
-
-	try {
-		const result = await fetchLocationData("https://countriesnow.space/api/v0.1/countries/states", {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ country }),
-		});
-		if (result.error) {
-			throw new Error("Data provinsi/daerah tidak tersedia.");
-		}
-
-		const countryData = Array.isArray(result.data)
-			? result.data.find((item) => item.name === country)
-			: result.data;
-		const selectedCountry = countrySelect.disabled ? countryManualInput.value : countrySelect.value;
-		if (selectedCountry !== country) {
-			return;
-		}
-		const regions = Array.isArray(countryData && countryData.states)
-			? countryData.states.map((state) => state.name).filter((name) => typeof name === "string" && name.trim() !== "")
-			: [];
-		countryStateCache.set(country, regions);
-		populateLocationSelect(
-			internationalProvinceOptions,
-			regions.map((name) => ({ code: name, name })),
-			""
-		);
-		manualLocationStatus.textContent = regions.length > 0
-			? "Saran provinsi/daerah tersedia. Kabupaten/kota, kecamatan, dan desa diisi manual."
-			: "Saran provinsi tidak tersedia. Semua rincian wilayah dapat diisi manual.";
-	} catch {
-		const selectedCountry = countrySelect.disabled ? countryManualInput.value : countrySelect.value;
-		if (selectedCountry === country) {
-			manualLocationStatus.textContent = "Saran provinsi tidak dapat dimuat. Semua rincian wilayah dapat diisi manual.";
-		}
-	}
-}
-
-async function loadProvinces() {
-	[provinceSelect, regencySelect, districtSelect, villageSelect].forEach((select, index) => {
-		resetLocationSelect(select, ["Pilih provinsi", "Pilih kabupaten/kota", "Pilih kecamatan", "Pilih desa/kelurahan"][index]);
-	});
-	locationStatusMessage.textContent = "Memuat daftar provinsi Indonesia...";
-
-	try {
-		const provinces = await fetchIndonesianRegions("provinces.json");
-		if (!countrySelect.disabled && countrySelect.value.toLocaleLowerCase("id") !== "indonesia") {
-			return;
-		}
-		if (populateLocationSelect(provinceSelect, provinces, "Pilih provinsi") === 0) {
-			throw new Error("Daftar provinsi Indonesia kosong.");
-		}
-		locationStatusMessage.textContent = "Pilih provinsi untuk memuat kabupaten/kota.";
-	} catch {
-		const country = countrySelect.disabled ? countryManualInput.value : countrySelect.value;
-		if (country.toLocaleLowerCase("id") === "indonesia") {
-			enableManualLocationFields("API wilayah Indonesia tidak dapat dimuat. Silakan isi provinsi, kabupaten/kota, kecamatan, dan desa secara manual.");
-		}
-	}
-}
-
-async function loadRegencies(provinceCode) {
-	resetLocationSelect(regencySelect, "Pilih kabupaten/kota");
-	resetLocationSelect(districtSelect, "Pilih kecamatan");
-	resetLocationSelect(villageSelect, "Pilih desa/kelurahan");
-	locationStatusMessage.textContent = "Memuat kabupaten/kota...";
-	try {
-		const regencies = await fetchIndonesianRegions(`regencies/${encodeURIComponent(provinceCode)}.json`);
-		if (provinceSelect.selectedOptions[0]?.dataset.code !== provinceCode) {
-			return;
-		}
-		if (populateLocationSelect(regencySelect, regencies, "Pilih kabupaten/kota") === 0) {
-			throw new Error("Daftar kabupaten/kota kosong.");
-		}
-		locationStatusMessage.textContent = "Pilih kabupaten/kota untuk memuat kecamatan.";
-	} catch {
-		enableManualLocationFields("Kabupaten/kota gagal dimuat. Silakan isi provinsi, kabupaten/kota, kecamatan, dan desa secara manual.");
-	}
-}
-
-async function loadDistricts(regencyCode) {
-	resetLocationSelect(districtSelect, "Pilih kecamatan");
-	resetLocationSelect(villageSelect, "Pilih desa/kelurahan");
-	locationStatusMessage.textContent = "Memuat kecamatan...";
-	try {
-		const districts = await fetchIndonesianRegions(`districts/${encodeURIComponent(regencyCode)}.json`);
-		if (regencySelect.selectedOptions[0]?.dataset.code !== regencyCode) {
-			return;
-		}
-		if (populateLocationSelect(districtSelect, districts, "Pilih kecamatan") === 0) {
-			throw new Error("Daftar kecamatan kosong.");
-		}
-		locationStatusMessage.textContent = "Pilih kecamatan untuk memuat desa/kelurahan.";
-	} catch {
-		enableManualLocationFields("Kecamatan gagal dimuat. Silakan isi provinsi, kabupaten/kota, kecamatan, dan desa secara manual.");
-	}
-}
-
-async function loadVillages(districtCode) {
-	resetLocationSelect(villageSelect, "Pilih desa/kelurahan");
-	locationStatusMessage.textContent = "Memuat desa/kelurahan...";
-	try {
-		const villages = await fetchIndonesianRegions(`villages/${encodeURIComponent(districtCode)}.json`);
-		if (districtSelect.selectedOptions[0]?.dataset.code !== districtCode) {
-			return;
-		}
-		if (populateLocationSelect(villageSelect, villages, "Pilih desa/kelurahan") === 0) {
-			throw new Error("Daftar desa/kelurahan kosong.");
-		}
-		locationStatusMessage.textContent = "Pilih desa/kelurahan.";
-	} catch {
-		enableManualLocationFields("Desa/kelurahan gagal dimuat. Silakan isi provinsi, kabupaten/kota, kecamatan, dan desa secara manual.");
-	}
-}
-
-function configureLocationFields(country) {
-	clearManualLocationInputs();
-	if (!country.trim()) {
-		indonesiaLocationFields.hidden = false;
-		manualLocationFields.hidden = true;
-		[manualProvinceInput, manualRegencyInput, manualDistrictInput, manualVillageInput].forEach((input) => {
-			input.disabled = true;
-		});
-		[provinceSelect, regencySelect, districtSelect, villageSelect].forEach((select, index) => {
-			resetLocationSelect(select, ["Pilih provinsi", "Pilih kabupaten/kota", "Pilih kecamatan", "Pilih desa/kelurahan"][index]);
-		});
-		return;
-	}
-
-	if (country.trim().toLocaleLowerCase("id") === "indonesia") {
-		indonesiaLocationFields.hidden = false;
-		manualLocationFields.hidden = true;
-		[manualProvinceInput, manualRegencyInput, manualDistrictInput, manualVillageInput].forEach((input) => {
-			input.disabled = true;
-		});
-		loadProvinces();
-		return;
-	}
-
-	enableManualLocationFields("Untuk negara selain Indonesia, provinsi/daerah dapat menggunakan saran API; rincian lainnya diisi manual.");
-	loadInternationalProvinces(country.trim());
-}
-
-provinceSelect.addEventListener("change", () => {
-	const provinceCode = provinceSelect.selectedOptions[0]?.dataset.code;
-	if (provinceCode) {
-		loadRegencies(provinceCode);
-	} else {
-		resetLocationSelect(regencySelect, "Pilih kabupaten/kota");
-		resetLocationSelect(districtSelect, "Pilih kecamatan");
-		resetLocationSelect(villageSelect, "Pilih desa/kelurahan");
-	}
-});
-regencySelect.addEventListener("change", () => {
-	const regencyCode = regencySelect.selectedOptions[0]?.dataset.code;
-	if (regencyCode) {
-		loadDistricts(regencyCode);
-	} else {
-		resetLocationSelect(districtSelect, "Pilih kecamatan");
-		resetLocationSelect(villageSelect, "Pilih desa/kelurahan");
-	}
-});
-districtSelect.addEventListener("change", () => {
-	const districtCode = districtSelect.selectedOptions[0]?.dataset.code;
-	if (districtCode) {
-		loadVillages(districtCode);
-	} else {
-		resetLocationSelect(villageSelect, "Pilih desa/kelurahan");
-	}
-});
-countrySelect.addEventListener("change", () => configureLocationFields(countrySelect.value));
-countryManualInput.addEventListener("change", () => configureLocationFields(countryManualInput.value));
 
 function openLoginModal(event) {
 	if (event) {
@@ -574,13 +285,7 @@ registerForm.addEventListener("submit", async (event) => {
 		registerVerificationFields.hidden = true;
 		registerVerificationCode.required = false;
 		registerSubmitButton.textContent = "Kirim kode verifikasi";
-		if (!countrySelect.disabled) {
-			countrySelect.value = "Indonesia";
-			configureLocationFields(countrySelect.value);
-		} else {
-			countryManualInput.value = "Indonesia";
-			configureLocationFields(countryManualInput.value);
-		}
+		locationPicker.reset();
 		latitudeInput.value = "";
 		longitudeInput.value = "";
 		clearLocationButton.hidden = true;
@@ -685,7 +390,6 @@ async function updateAccountButtons() {
 }
 
 updateAccountButtons();
-loadCountries();
 if (new URLSearchParams(window.location.search).get("login") === "1") {
 	openLoginModal();
 }
