@@ -59,7 +59,17 @@ function sendVerificationEmail($recipient, $verificationCode)
     }
     $tokenData = json_decode($tokenResponse, true);
     if ($tokenStatus < 200 || $tokenStatus >= 300 || empty($tokenData["access_token"])) {
-        throw new RuntimeException("Google OAuth rejected the Gmail API credentials (HTTP " . $tokenStatus . ").");
+        $oauthError = is_array($tokenData) && isset($tokenData["error"])
+            ? preg_replace('/[^A-Za-z0-9_.-]/', "", (string) $tokenData["error"])
+            : "unknown_error";
+        $oauthDescription = is_array($tokenData) && isset($tokenData["error_description"])
+            ? preg_replace('/[\r\n]+/', " ", (string) $tokenData["error_description"])
+            : "";
+        throw new RuntimeException(
+            "Google OAuth token request failed: " . $oauthError .
+            ($oauthDescription !== "" ? " (" . substr($oauthDescription, 0, 200) . ")" : "") .
+            " (HTTP " . $tokenStatus . ")."
+        );
     }
 
     $senderName = $senderName === false || trim($senderName) === "" ? "SIABAK" : trim($senderName);
@@ -100,7 +110,13 @@ function sendVerificationEmail($recipient, $verificationCode)
         throw new RuntimeException("Gmail API request failed: " . $messageError);
     }
     if ($messageStatus < 200 || $messageStatus >= 300) {
-        throw new RuntimeException("Gmail API rejected the message (HTTP " . $messageStatus . ").");
+        $messageData = json_decode($messageResponse, true);
+        $apiStatus = is_array($messageData) && isset($messageData["error"]["status"])
+            ? preg_replace('/[^A-Za-z0-9_.-]/', "", (string) $messageData["error"]["status"])
+            : "unknown_error";
+        throw new RuntimeException(
+            "Gmail API rejected the message: " . $apiStatus . " (HTTP " . $messageStatus . ")."
+        );
     }
 }
 
