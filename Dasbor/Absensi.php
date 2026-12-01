@@ -74,6 +74,7 @@ require __DIR__ . "/Student_Header.php";
 
     <dialog id="attendance-success-screen" class="attendance-success-screen" aria-labelledby="attendance-success-title">
         <div class="attendance-success-card">
+            <button class="attendance-success-close" id="attendance-success-close" type="button" aria-label="Tutup notifikasi absensi">&times;</button>
             <span class="attendance-success-icon" aria-hidden="true">✓</span>
             <h2 id="attendance-success-title">Absensi berhasil!</h2>
             <p id="attendance-success-message"></p>
@@ -113,7 +114,7 @@ require __DIR__ . "/Student_Header.php";
     const cameraStatus = document.getElementById("camera-status");
     const attendanceSuccessScreen = document.getElementById("attendance-success-screen");
     const attendanceSuccessMessage = document.getElementById("attendance-success-message");
-    const attendanceHomeButton = document.getElementById("attendance-home-button");
+    const attendanceSuccessClose = document.getElementById("attendance-success-close");
     const networkBanner = document.getElementById("network-status-banner");
 
     let roomsData = [];
@@ -241,8 +242,10 @@ require __DIR__ . "/Student_Header.php";
         attendanceSuccessMessage.textContent = message;
         attendanceSuccessScreen.showModal();
         stopCamera();
-        attendanceHomeButton.focus();
+        attendanceSuccessClose.focus();
     }
+
+    attendanceSuccessClose.addEventListener("click", () => attendanceSuccessScreen.close());
 
     attendanceSuccessScreen.addEventListener("cancel", (event) => {
         event.preventDefault();
