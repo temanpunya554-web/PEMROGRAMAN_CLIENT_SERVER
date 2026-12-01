@@ -101,6 +101,7 @@ mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 try {
     require_once __DIR__ . "/Koneksi.php";
     mysqli_set_charset($conn, "utf8mb4");
+    mysqli_query($conn, "SET time_zone = '+08:00'");
 
     $username = $_SESSION["username"];
     $roleStatement = mysqli_prepare($conn, "SELECT `Role` FROM `login` WHERE `Username` = ? LIMIT 1");
@@ -309,11 +310,15 @@ try {
         $duplicateCheck = mysqli_prepare(
             $conn,
             "SELECT 1 FROM `class_attendance`
-             WHERE `Username` = ? AND `ScheduleId` = ? AND DATE(`VerifiedAt`) = ?
+             WHERE `Username` = ? AND `ScheduleId` = ?
+               AND `VerifiedAt` >= ? AND `VerifiedAt` < ?
              LIMIT 1"
         );
         $todayDate = date("Y-m-d");
-        mysqli_stmt_bind_param($duplicateCheck, "sis", $username, $scheduleId, $todayDate);
+        $tomorrowDate = date("Y-m-d", strtotime($todayDate . " +1 day"));
+        $dayStart = $todayDate . " 00:00:00";
+        $nextDayStart = $tomorrowDate . " 00:00:00";
+        mysqli_stmt_bind_param($duplicateCheck, "siss", $username, $scheduleId, $dayStart, $nextDayStart);
         mysqli_stmt_execute($duplicateCheck);
         mysqli_stmt_store_result($duplicateCheck);
         if (mysqli_stmt_num_rows($duplicateCheck) > 0) {
