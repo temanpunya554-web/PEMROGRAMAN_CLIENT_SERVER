@@ -20,9 +20,13 @@ const openRegisterButton = document.getElementById("open-register");
 const openLoginButton = document.getElementById("open-login");
 const registerForm = document.getElementById("register-form");
 const registerMessage = document.getElementById("register-message");
+const registerTitle = document.getElementById("register-title");
+const registerDetailsFields = document.getElementById("register-details-fields");
 const registerVerificationFields = document.getElementById("register-verification-fields");
 const registerVerificationCode = document.getElementById("register-verification-code");
+const registerVerificationEmail = document.getElementById("register-verification-email");
 const registerResendCodeButton = document.getElementById("register-resend-code");
+const registerBackToDetailsButton = document.getElementById("register-back-to-details");
 const registerSubmitButton = document.getElementById("register-submit");
 const locationButton = document.getElementById("get-location");
 const clearLocationButton = document.getElementById("clear-location");
@@ -272,8 +276,11 @@ registerForm.addEventListener("submit", async (event) => {
 		}
 
 		if (result.verification_required) {
+			registerDetailsFields.hidden = true;
 			registerVerificationFields.hidden = false;
 			registerVerificationCode.required = true;
+			registerVerificationEmail.textContent = registerForm.elements.email.value;
+			registerTitle.textContent = "Verifikasi Email";
 			registerSubmitButton.textContent = "Verifikasi dan buat akun";
 			registerMessage.textContent = result.message;
 			registerVerificationCode.focus();
@@ -282,8 +289,10 @@ registerForm.addEventListener("submit", async (event) => {
 
 		const registeredUsername = registerForm.elements.username.value;
 		registerForm.reset();
+		registerDetailsFields.hidden = false;
 		registerVerificationFields.hidden = true;
 		registerVerificationCode.required = false;
+		registerTitle.textContent = "Daftar Akun";
 		registerSubmitButton.textContent = "Kirim kode verifikasi";
 		locationPicker.reset();
 		latitudeInput.value = "";
@@ -303,6 +312,17 @@ registerForm.addEventListener("submit", async (event) => {
 	} finally {
 		registerSubmitButton.disabled = false;
 	}
+});
+
+registerBackToDetailsButton.addEventListener("click", () => {
+	registerDetailsFields.hidden = false;
+	registerVerificationFields.hidden = true;
+	registerVerificationCode.required = false;
+	registerVerificationCode.value = "";
+	registerTitle.textContent = "Daftar Akun";
+	registerSubmitButton.textContent = "Kirim kode verifikasi";
+	registerMessage.textContent = "Periksa kembali data pendaftaran, lalu kirim ulang kode verifikasi.";
+	registerForm.elements.email.focus();
 });
 
 registerResendCodeButton.addEventListener("click", async () => {

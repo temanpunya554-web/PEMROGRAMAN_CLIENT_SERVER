@@ -137,6 +137,7 @@
         <h2 id="register-title">Daftar Akun</h2>
         <form id="register-form">
           <input name="action" type="hidden" value="send_code" />
+          <div id="register-details-fields">
           <label for="register-name">Nama lengkap:</label>
           <input id="register-name" name="full_name" type="text" autocomplete="name" maxlength="100" required />
 
@@ -150,12 +151,6 @@
 
           <label for="register-email">Email:</label>
           <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" required />
-          <div id="register-verification-fields" hidden>
-            <label for="register-verification-code">Kode verifikasi email:</label>
-            <input id="register-verification-code" name="verification_code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-describedby="register-verification-help" />
-            <small class="form-help" id="register-verification-help">Masukkan 6 digit kode yang dikirim ke email kamu.</small>
-            <button class="text-button" id="register-resend-code" type="button">Kirim ulang kode</button>
-          </div>
 
           <label for="register-gender">Jenis kelamin:</label>
           <select id="register-gender" name="gender" required>
@@ -236,9 +231,20 @@
             <input id="register-longitude" name="longitude" type="hidden" />
           </fieldset>
 
+          <p class="auth-switch">Sudah punya akun? <button class="text-button" id="open-login" type="button">Login</button></p>
+          </div>
+
+          <div id="register-verification-fields" hidden>
+            <p class="form-help">Kami mengirim kode 6 digit ke <strong id="register-verification-email"></strong>. Periksa juga folder Spam.</p>
+            <label for="register-verification-code">Kode verifikasi email:</label>
+            <input id="register-verification-code" name="verification_code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-describedby="register-verification-help" />
+            <small class="form-help" id="register-verification-help">Kode berlaku selama 10 menit.</small>
+            <button class="text-button" id="register-resend-code" type="button">Kirim ulang kode</button>
+            <button class="text-button" id="register-back-to-details" type="button">Kembali dan ubah data</button>
+          </div>
+
           <button class="submit-button" id="register-submit" type="submit">Kirim kode verifikasi</button>
           <p class="login-message" id="register-message" role="status"></p>
-          <p class="auth-switch">Sudah punya akun? <button class="text-button" id="open-login" type="button">Login</button></p>
         </form>
       </div>
     </div>
@@ -251,6 +257,6 @@
     </footer>
 
     <script src="Wilayah.js?v=20261129"></script>
-    <script src="Login.js?v=20261129-location-shared"></script>
+    <script src="Login.js?v=20261201-email-verification-step"></script>
     </body>
 </html>
