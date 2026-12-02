@@ -4949,3 +4949,92 @@ select {
     flex-basis: 124px;
   }
 }
+
+@keyframes siabak-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes siabak-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .login-modal:not(.service-modal) .login-box,
+  .service-modal .service-selection-box {
+    animation: siabak-dialog-enter 220ms ease-out both;
+  }
+
+  .student-app-content > .student-page-heading,
+  .student-app-content > .student-summary-grid,
+  .student-app-content > .student-content-panel,
+  .admin-dashboard > .admin-heading,
+  .admin-dashboard > .admin-stat-grid,
+  .admin-dashboard > .admin-panel {
+    animation: siabak-content-enter 380ms ease-out both;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .student-summary-card,
+  .admin-stat-card,
+  .room-card {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .student-summary-card:hover,
+  .admin-stat-card:hover,
+  .room-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(8, 168, 181, 0.42);
+    box-shadow: 0 16px 36px rgba(15, 42, 69, 0.12);
+  }
+
+  .student-summary-card a,
+  .student-panel-heading a {
+    transition: color 160ms ease;
+  }
+
+  .student-summary-card a:hover,
+  .student-panel-heading a:hover {
+    color: #075d70;
+  }
+}
+
+.nav-button:active:not(:disabled),
+.home-button:active:not(:disabled),
+.submit-button:active:not(:disabled),
+.location-button:active:not(:disabled),
+.room-action:active:not(:disabled),
+.community-join-button:active:not(:disabled),
+.service-card:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-modal:not(.service-modal) .login-box,
+  .service-modal .service-selection-box,
+  .student-app-content > .student-page-heading,
+  .student-app-content > .student-summary-grid,
+  .student-app-content > .student-content-panel,
+  .admin-dashboard > .admin-heading,
+  .admin-dashboard > .admin-stat-grid,
+  .admin-dashboard > .admin-panel {
+    animation: none;
+  }
+}
