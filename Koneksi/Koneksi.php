@@ -1,4 +1,6 @@
 <?php
+date_default_timezone_set("Asia/Makassar");
+
 $readDatabaseEnv = static function ($name, $legacyName) {
     $value = getenv($name);
     return $value !== false ? $value : getenv($legacyName);
@@ -33,4 +35,9 @@ $conn = mysqli_connect($host, $dbUsername, $dbPassword, $database, $port);
 
 if (!$conn) {
     throw new RuntimeException("Database connection failed.");
+}
+
+if (!mysqli_query($conn, "SET time_zone = '+08:00'")) {
+    mysqli_close($conn);
+    throw new RuntimeException("Gagal mengatur zona waktu database ke WITA.");
 }

@@ -684,7 +684,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 10000;
-  display: grid;
+  display: none;
   place-items: center;
   box-sizing: border-box;
   width: 100%;
@@ -696,6 +696,10 @@ body {
   border: 0;
   background: transparent;
   color: inherit;
+}
+
+.attendance-success-screen[open] {
+  display: grid;
 }
 
 .attendance-success-screen::backdrop {

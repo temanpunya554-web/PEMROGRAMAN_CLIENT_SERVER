@@ -116,6 +116,7 @@ require __DIR__ . "/Student_Header.php";
     const attendanceSuccessMessage = document.getElementById("attendance-success-message");
     const attendanceSuccessClose = document.getElementById("attendance-success-close");
     const networkBanner = document.getElementById("network-status-banner");
+    let activeAttendanceDate = <?= json_encode(date("Y-m-d"), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
     let roomsData = [];
     let activeSchedules = [];
@@ -240,9 +241,16 @@ require __DIR__ . "/Student_Header.php";
 
     function showAttendanceSuccess(message) {
         attendanceSuccessMessage.textContent = message;
+        resetAttendanceForm("Absensi berhasil dicatat. Pilih ruangan dan jadwal untuk absensi berikutnya.");
         attendanceSuccessScreen.showModal();
-        stopCamera();
         attendanceSuccessClose.focus();
+    }
+
+    function resetAttendanceForm(message) {
+        roomSelect.value = "";
+        currentRoom = null;
+        resetVerification(message);
+        renderScheduleOptions();
     }
 
     attendanceSuccessClose.addEventListener("click", () => attendanceSuccessScreen.close());
@@ -250,6 +258,27 @@ require __DIR__ . "/Student_Header.php";
     attendanceSuccessScreen.addEventListener("cancel", (event) => {
         event.preventDefault();
     });
+
+    function currentWitaDate() {
+        const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Makassar",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }).formatToParts(new Date());
+        const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+        return `${values.year}-${values.month}-${values.day}`;
+    }
+
+    function checkAttendanceDayChange() {
+        const today = currentWitaDate();
+        if (today === activeAttendanceDate) return;
+
+        activeAttendanceDate = today;
+        if (attendanceSuccessScreen.open) attendanceSuccessScreen.close();
+        resetAttendanceForm("Hari baru dimulai. Pilih ruangan untuk memulai absensi hari ini.");
+        loadActiveSchedules();
+    }
 
     function stopCamera() {
         stopLandmarkTracking();
@@ -781,5 +810,6 @@ require __DIR__ . "/Student_Header.php";
     window.addEventListener("beforeunload", stopCamera);
     loadRoomsForStudent().then(loadActiveSchedules);
     setInterval(loadActiveSchedules, 60000);
+    setInterval(checkAttendanceDayChange, 60000);
 </script>
 <?php require __DIR__ . "/Student_Footer.php"; ?>

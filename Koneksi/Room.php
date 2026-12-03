@@ -2,11 +2,13 @@
 header("Content-Type: application/json; charset=utf-8");
 session_start();
 
-// Zona waktu kampus (WITA). Ubah ke Asia/Jakarta (WIB) atau Asia/Jayapura (WIT) bila perlu.
-date_default_timezone_set("Asia/Makassar");
 // Absensi dibuka sekian menit sebelum kelas dimulai dan ditutup saat kelas selesai.
 const ATTENDANCE_OPEN_MINUTES_BEFORE = 15;
-const ATTENDANCE_TEST_MODE = true;
+$attendanceTestModeSetting = getenv("ATTENDANCE_TEST_MODE");
+define(
+    "ATTENDANCE_TEST_MODE",
+    $attendanceTestModeSetting !== false && filter_var($attendanceTestModeSetting, FILTER_VALIDATE_BOOLEAN)
+);
 
 function roomRespond($statusCode, $success, $message, $extra = [])
 {
@@ -101,7 +103,6 @@ mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 try {
     require_once __DIR__ . "/Koneksi.php";
     mysqli_set_charset($conn, "utf8mb4");
-    mysqli_query($conn, "SET time_zone = '+08:00'");
 
     $username = $_SESSION["username"];
     $roleStatement = mysqli_prepare($conn, "SELECT `Role` FROM `login` WHERE `Username` = ? LIMIT 1");

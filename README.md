@@ -149,7 +149,8 @@ Catatan: database versi awal belum menghubungkan data absensi biometrik `class_a
 - `Koneksi/Save_Teacher_Course_Assignment.php` menerima POST dari admin dengan token CSRF, `dosen_username`, dan `schedule_ids[]`. Kirim `clear_assignments=1` tanpa daftar jadwal untuk menghapus seluruh jadwal dosen tersebut. Endpoint ini belum dihubungkan ke form dashboard admin; penugasan melalui UI masih dilakukan dengan mengisi `dosen_course_assignments`.
 - Jalankan `Koneksi/Migration_Student_Leave_Requests.sql` setelah `Setup_Database.sql` dan `Migration_Attendance_Schedule.sql` untuk menyiapkan penyimpanan permohonan Izin/Sakit per mahasiswa, jadwal, dan tanggal. Form dan endpoint pengajuan belum tersedia.
 - `Koneksi/Record_Attendance.php` adalah helper untuk jadwal aktif tertentu. Alur absensi yang berjalan tetap memakai validasi biometrik/lokasi dan pencatatan di `Koneksi/Room.php`; helper ini hanya boleh dipanggil setelah bukti tersebut tervalidasi.
-- Mode absensi normal hanya menampilkan jadwal pada hari yang sesuai, mulai 15 menit sebelum kelas hingga kelas selesai. Untuk uji radius di luar waktu jadwal, `ATTENDANCE_TEST_MODE` pada `Koneksi/Room.php` dapat diubah sementara ke `true`; mode ini tetap memerlukan ruangan terbuka, GPS aktual di dalam radius, dan verifikasi biometrik.
+- Mode absensi normal hanya menampilkan jadwal pada hari yang sesuai, mulai 15 menit sebelum kelas hingga kelas selesai. Untuk uji radius di luar waktu jadwal, set environment variable `ATTENDANCE_TEST_MODE=true`; mode ini tidak aktif secara default dan tetap memerlukan ruangan terbuka, GPS aktual di dalam radius, dan verifikasi biometrik.
+- Zona waktu aplikasi dan koneksi database absensi ditetapkan ke WITA (`Asia/Makassar`, UTC+08:00) agar ringkasan harian, batas duplikasi, riwayat, dan ekspor menggunakan pergantian tanggal yang sama.
 
 ## Catatan verifikasi biometrik pada tahap pengembangan
 
