@@ -12,7 +12,30 @@ require __DIR__ . "/Student_Header.php";
 <section class="student-content-panel">
     <div id="network-status-banner" class="network-status-banner" hidden></div>
     <p id="attendance-test-mode-notice" class="form-help" role="status" hidden></p>
-    <p id="verification-status" class="community-data-status" role="status">Memuat status ruangan...</p>
+    <p id="verification-status" class="community-data-status attendance-status" role="status" aria-live="polite">Memuat status ruangan...</p>
+
+    <ol class="attendance-progress" id="attendance-progress" aria-label="Tahapan absensi">
+        <li class="attendance-progress-step is-current" data-attendance-step>
+            <span class="attendance-step-number">1</span>
+            <span class="attendance-step-copy"><strong>Pilih jadwal</strong><small>Menunggu pilihan</small></span>
+        </li>
+        <li class="attendance-progress-step is-upcoming" data-attendance-step>
+            <span class="attendance-step-number">2</span>
+            <span class="attendance-step-copy"><strong>Lokasi</strong><small>Menunggu</small></span>
+        </li>
+        <li class="attendance-progress-step is-upcoming" data-attendance-step>
+            <span class="attendance-step-number">3</span>
+            <span class="attendance-step-copy"><strong>Biometrik</strong><small>Menunggu</small></span>
+        </li>
+        <li class="attendance-progress-step is-upcoming" data-attendance-step>
+            <span class="attendance-step-number">4</span>
+            <span class="attendance-step-copy"><strong>Wajah</strong><small>Menunggu</small></span>
+        </li>
+        <li class="attendance-progress-step is-upcoming" data-attendance-step>
+            <span class="attendance-step-number">5</span>
+            <span class="attendance-step-copy"><strong>Simpan</strong><small>Menunggu</small></span>
+        </li>
+    </ol>
 
     <div class="verification-layout">
         <div class="verification-controls">
@@ -116,6 +139,7 @@ require __DIR__ . "/Student_Header.php";
     const attendanceSuccessMessage = document.getElementById("attendance-success-message");
     const attendanceSuccessClose = document.getElementById("attendance-success-close");
     const networkBanner = document.getElementById("network-status-banner");
+    const attendanceProgressSteps = Array.from(document.querySelectorAll("[data-attendance-step]"));
     let activeAttendanceDate = <?= json_encode(date("Y-m-d"), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
     let roomsData = [];
@@ -125,11 +149,15 @@ require __DIR__ . "/Student_Header.php";
     let attendanceTestMode = false;
     let currentRoom = null;
     let gpsVerified = false;
+    let gpsCheckInProgress = false;
+    let gpsRequestId = 0;
     let userCoords = { latitude: null, longitude: null };
     let fingerprintVerified = false;
     let fingerprintInProgress = false;
     let fingerprintProof = null;
     let faceVerified = false;
+    let faceInProgress = false;
+    let attendanceSubmitting = false;
     let cameraStream = null;
     let faceProof = null;
     let landmarkTrackingActive = false;
@@ -251,6 +279,7 @@ require __DIR__ . "/Student_Header.php";
         currentRoom = null;
         resetVerification(message);
         renderScheduleOptions();
+        updateAttendanceProgress();
     }
 
     attendanceSuccessClose.addEventListener("click", () => attendanceSuccessScreen.close());
@@ -292,14 +321,68 @@ require __DIR__ . "/Student_Header.php";
     }
 
     function updateFingerprintStep() {
+        updateGpsButton();
         fingerprintButton.disabled = !gpsVerified || fingerprintVerified || fingerprintInProgress;
-        fingerprintButton.textContent = fingerprintVerified
-            ? "2. Biometrik perangkat terverifikasi"
-            : "2. Verifikasi biometrik perangkat";
+        fingerprintButton.setAttribute("aria-busy", String(fingerprintInProgress));
+        fingerprintButton.classList.toggle("is-verified", fingerprintVerified);
+        fingerprintButton.textContent = fingerprintInProgress
+            ? "Memverifikasi biometrik..."
+            : fingerprintVerified
+                ? "2. Biometrik perangkat terverifikasi"
+                : "2. Verifikasi biometrik perangkat";
         faceButton.disabled = !fingerprintVerified || fingerprintInProgress;
+        updateAttendanceProgress();
+    }
+
+    function updateGpsButton() {
+        gpsButton.disabled = gpsCheckInProgress || !(roomSelect.value && scheduleSelect.value) || gpsVerified;
+        gpsButton.setAttribute("aria-busy", String(gpsCheckInProgress));
+        gpsButton.classList.toggle("is-verified", gpsVerified);
+        gpsButton.textContent = gpsCheckInProgress
+            ? "Mencari lokasi..."
+            : gpsVerified
+                ? "1. Lokasi terverifikasi"
+                : "1. Periksa lokasi GPS (Radius 50–100m)";
+    }
+
+    function updateAttendanceProgress() {
+        const hasSchedule = Boolean(roomSelect.value && scheduleSelect.value);
+        const currentStep = !hasSchedule ? 0
+            : !gpsVerified ? 1
+                : !fingerprintVerified ? 2
+                    : !faceVerified ? 3
+                        : 4;
+        const currentStatus = [
+            "Pilih ruangan dan jadwal",
+            "Siap memeriksa lokasi",
+            "Siap memverifikasi",
+            "Siap mencocokkan wajah",
+            "Siap mencatat absensi"
+        ];
+
+        attendanceProgressSteps.forEach((step, index) => {
+            const complete = index < currentStep;
+            const current = index === currentStep;
+            step.classList.toggle("is-complete", complete);
+            step.classList.toggle("is-current", current);
+            step.classList.toggle("is-upcoming", !complete && !current);
+            if (current) step.setAttribute("aria-current", "step");
+            else step.removeAttribute("aria-current");
+
+            step.querySelector(".attendance-step-number").textContent = complete ? "✓" : String(index + 1);
+            const status = step.querySelector(".attendance-step-copy small");
+            status.textContent = complete ? "Selesai" : current
+                ? attendanceSubmitting ? "Menyimpan..." : currentStatus[index]
+                : "Menunggu";
+
+            if (current && index === 2 && fingerprintInProgress) status.textContent = "Memproses biometrik...";
+            if (current && index === 3 && faceInProgress) status.textContent = "Memindai wajah...";
+        });
     }
 
     function resetVerification(message) {
+        gpsRequestId += 1;
+        gpsCheckInProgress = false;
         gpsVerified = false;
         fingerprintVerified = false;
         fingerprintInProgress = false;
@@ -308,7 +391,7 @@ require __DIR__ . "/Student_Header.php";
         faceProof = null;
         userCoords = { latitude: null, longitude: null };
 
-        gpsButton.disabled = !(roomSelect.value && scheduleSelect.value);
+        updateGpsButton();
         gpsInfoBox.hidden = true;
         gpsBadge.textContent = "Belum diperiksa";
         gpsBadge.className = "gps-badge gps-badge-pending";
@@ -318,6 +401,7 @@ require __DIR__ . "/Student_Header.php";
         enterRoomButton.disabled = true;
         stopCamera();
         verificationStatus.textContent = message;
+        updateAttendanceProgress();
     }
 
     async function loadRoomsForStudent() {
@@ -383,6 +467,7 @@ require __DIR__ . "/Student_Header.php";
         if (!roomName) {
             scheduleSelect.add(new Option("Pilih ruangan terlebih dahulu", ""));
             scheduleSelect.disabled = true;
+            updateAttendanceProgress();
             return;
         }
 
@@ -390,6 +475,8 @@ require __DIR__ . "/Student_Header.php";
             scheduleSelect.add(new Option("Jadwal gagal dimuat", ""));
             scheduleSelect.disabled = true;
             scheduleHint.textContent = `Jadwal mata kuliah tidak dapat dimuat: ${scheduleLoadError}`;
+            updateGpsButton();
+            updateAttendanceProgress();
             return;
         }
 
@@ -418,7 +505,8 @@ require __DIR__ . "/Student_Header.php";
                     ? "Mata kuliah dipilih otomatis sesuai jadwal ruangan ini."
                     : "Ada lebih dari satu kelas di ruangan ini. Pilih mata kuliah Anda.";
         }
-        gpsButton.disabled = !(roomSelect.value && scheduleSelect.value) || gpsVerified;
+        updateGpsButton();
+        updateAttendanceProgress();
     }
 
     function populateRoomsSelect(rooms) {
@@ -436,6 +524,7 @@ require __DIR__ . "/Student_Header.php";
             ? "Pilih mata kuliah, lalu lakukan pemeriksaan lokasi GPS."
             : "Pilih ruangan terlebih dahulu.");
         renderScheduleOptions();
+        updateAttendanceProgress();
         if (selectedName && scheduleSelect.value) {
             verificationStatus.textContent = "Tahap 1: Lakukan pemeriksaan lokasi GPS untuk memastikan Anda berada di ruangan kelas.";
         } else if (selectedName) {
@@ -455,7 +544,11 @@ require __DIR__ . "/Student_Header.php";
             verificationStatus.textContent = "Pilih ruangan terlebih dahulu.";
             return;
         }
+        if (gpsCheckInProgress) return;
 
+        const requestId = ++gpsRequestId;
+        gpsCheckInProgress = true;
+        updateGpsButton();
         gpsInfoBox.hidden = false;
         gpsBadge.textContent = "Mendeteksi...";
         gpsBadge.className = "gps-badge gps-badge-pending";
@@ -471,6 +564,7 @@ require __DIR__ . "/Student_Header.php";
 
         if (!hasRoomCoordinates || !Number.isFinite(targetLat) || !Number.isFinite(targetLon) ||
             targetLat < -90 || targetLat > 90 || targetLon < -180 || targetLon > 180) {
+            gpsCheckInProgress = false;
             gpsVerified = false;
             gpsBadge.textContent = "Lokasi ruangan belum diatur ❌";
             gpsBadge.className = "gps-badge gps-badge-out-range";
@@ -480,14 +574,18 @@ require __DIR__ . "/Student_Header.php";
         }
 
         if (!navigator.geolocation) {
+            gpsCheckInProgress = false;
             gpsBadge.textContent = "GPS Tidak Didukung ❌";
             gpsBadge.className = "gps-badge gps-badge-out-range";
             gpsDetails.textContent = "Perangkat browser Anda tidak mendukung Geolocation API.";
+            updateGpsButton();
             return;
         }
 
         navigator.geolocation.getCurrentPosition(
             (position) => {
+                if (requestId !== gpsRequestId) return;
+                gpsCheckInProgress = false;
                 userCoords.latitude = position.coords.latitude;
                 userCoords.longitude = position.coords.longitude;
                 const distance = calculateHaversineDistance(userCoords.latitude, userCoords.longitude, targetLat, targetLon);
@@ -509,6 +607,8 @@ require __DIR__ . "/Student_Header.php";
                 }
             },
             (err) => {
+                if (requestId !== gpsRequestId) return;
+                gpsCheckInProgress = false;
                 gpsVerified = false;
                 gpsBadge.textContent = "Izin Ditolak / Gagal ❌";
                 gpsBadge.className = "gps-badge gps-badge-out-range";
@@ -673,8 +773,12 @@ require __DIR__ . "/Student_Header.php";
             return;
         }
         faceButton.disabled = true;
+        faceInProgress = true;
+        faceButton.setAttribute("aria-busy", "true");
+        faceButton.textContent = "Memindai dan mencocokkan wajah...";
         faceVerified = false;
         faceProof = null;
+        updateAttendanceProgress();
         stopLandmarkTracking();
         clearFaceLandmarks();
         try {
@@ -753,22 +857,36 @@ require __DIR__ . "/Student_Header.php";
             cameraStatus.textContent = "Verifikasi wajah belum berhasil";
             verificationStatus.textContent = error.message || "Verifikasi wajah gagal. Silakan coba lagi.";
         } finally {
+            faceInProgress = false;
             faceButton.disabled = !fingerprintVerified;
+            faceButton.setAttribute("aria-busy", "false");
+            faceButton.classList.toggle("is-verified", faceVerified);
+            faceButton.textContent = faceVerified
+                ? "3. Wajah terverifikasi"
+                : "3. Verifikasi manusia & cocokkan wajah";
+            updateAttendanceProgress();
         }
     });
 
     // --- TAHAP 4: CATAT ABSENSI ---
     enterRoomButton.addEventListener("click", async () => {
+        if (attendanceSubmitting) return;
         if (!roomSelect.value || !scheduleSelect.value || !gpsVerified || !fingerprintVerified || !faceVerified) {
             verificationStatus.textContent = "Lengkapi seluruh tahapan verifikasi terlebih dahulu.";
             return;
         }
+        const submittedRoomName = roomSelect.value;
+        const submittedCourseName = scheduleSelect.options[scheduleSelect.selectedIndex]?.text || "";
+        attendanceSubmitting = true;
         enterRoomButton.disabled = true;
+        enterRoomButton.setAttribute("aria-busy", "true");
+        enterRoomButton.textContent = "Menyimpan absensi...";
+        updateAttendanceProgress();
         verificationStatus.textContent = "Mengirim dan mencatat data absensi...";
 
         const form = new FormData();
         form.set("action", "verify_access");
-        form.set("room_name", roomSelect.value);
+        form.set("room_name", submittedRoomName);
         form.set("schedule_id", scheduleSelect.value);
         form.set("fingerprint_proof", fingerprintProof || "");
         form.set("face_verified", "1");
@@ -792,8 +910,8 @@ require __DIR__ . "/Student_Header.php";
                 try {
                     const localHistory = JSON.parse(localStorage.getItem("siabak_history_cache") || "[]");
                     localHistory.unshift({
-                        roomName: roomSelect.value,
-                        courseName: scheduleSelect.options[scheduleSelect.selectedIndex]?.text || "",
+                        roomName: submittedRoomName,
+                        courseName: submittedCourseName,
                         time: new Date().toLocaleString("id-ID"),
                         distance: result.distance_meters || "0"
                     });
@@ -803,7 +921,11 @@ require __DIR__ . "/Student_Header.php";
         } catch (error) {
             verificationStatus.textContent = "Absensi tidak dapat diproses karena gangguan server atau jaringan.";
         } finally {
+            attendanceSubmitting = false;
+            enterRoomButton.setAttribute("aria-busy", "false");
+            enterRoomButton.textContent = "Catat absensi";
             enterRoomButton.disabled = !(roomSelect.value && scheduleSelect.value && gpsVerified && fingerprintVerified && faceVerified);
+            updateAttendanceProgress();
         }
     });
 
