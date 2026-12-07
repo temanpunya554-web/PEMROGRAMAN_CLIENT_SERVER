@@ -17,3 +17,6 @@ CREATE TABLE IF NOT EXISTS `student_leave_requests` (
   CONSTRAINT `fk_student_leave_user` FOREIGN KEY (`StudentUsername`) REFERENCES `login` (`Username`) ON DELETE CASCADE,
   CONSTRAINT `fk_student_leave_schedule` FOREIGN KEY (`ScheduleId`) REFERENCES `class_schedules` (`Id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+ALTER TABLE `student_leave_requests`
+  ADD COLUMN IF NOT EXISTS `Attachment` VARCHAR(255) NULL AFTER `Note`;

@@ -82,7 +82,7 @@ try {
     if ($tableReady) {
         $list = mysqli_prepare(
             $conn,
-            "SELECT r.`Id`, r.`StudentUsername`, r.`RequestDate`, r.`Type`, r.`Status`, r.`Note`,
+            "SELECT r.`Id`, r.`StudentUsername`, r.`RequestDate`, r.`Type`, r.`Status`, r.`Note`, r.`Attachment`,
                     s.`CourseName`, COALESCE(NULLIF(p.`FullName`, ''), r.`StudentUsername`) AS `StudentName`
              FROM `student_leave_requests` AS r
              INNER JOIN `dosen_course_assignments` AS a
@@ -127,7 +127,7 @@ require __DIR__ . "/Dosen_Header.php";
         <div class="attendance-table-wrap">
             <table class="attendance-table">
                 <thead>
-                    <tr><th>Mahasiswa</th><th>Mata kuliah</th><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th>Status</th><th>Aksi</th></tr>
+                    <tr><th>Mahasiswa</th><th>Mata kuliah</th><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th>Surat dokter</th><th>Status</th><th>Aksi</th></tr>
                 </thead>
                 <tbody>
                     <?php foreach ($requests as $request): ?>
@@ -137,6 +137,13 @@ require __DIR__ . "/Dosen_Header.php";
                             <td><?= dosenEscape($request["RequestDate"]) ?></td>
                             <td><?= dosenEscape($request["Type"]) ?></td>
                             <td><?= dosenEscape($request["Note"] ?? "-") ?></td>
+                            <td>
+                                <?php if (!empty($request["Attachment"])): ?>
+                                    <a href="../Koneksi/Leave_Attachment.php?request_id=<?= (int) $request["Id"] ?>">Unduh lampiran</a>
+                                <?php else: ?>
+                                    -
+                                <?php endif; ?>
+                            </td>
                             <td><?= dosenEscape($statusLabels[$request["Status"]] ?? $request["Status"]) ?></td>
                             <td>
                                 <?php if ($request["Status"] === "Pending"): ?>
