@@ -7,7 +7,7 @@ const ATTENDANCE_OPEN_MINUTES_BEFORE = 15;
 $attendanceTestModeSetting = getenv("ATTENDANCE_TEST_MODE");
 define(
     "ATTENDANCE_TEST_MODE",
-    $attendanceTestModeSetting !== false && filter_var($attendanceTestModeSetting, FILTER_VALIDATE_BOOLEAN)
+    $attendanceTestModeSetting === false || filter_var($attendanceTestModeSetting, FILTER_VALIDATE_BOOLEAN)
 );
 
 function roomRespond($statusCode, $success, $message, $extra = [])
@@ -54,6 +54,10 @@ function scheduleDayName($timestamp)
 function findActiveSchedules($conn, $timestamp, $roomName = null)
 {
     $day = scheduleDayName($timestamp);
+    if ($day === "Minggu") {
+        return [];
+    }
+
     $now = date("H:i:s", $timestamp);
     $windowEnd = date("Y-m-d", $timestamp) === date("Y-m-d", $timestamp + ATTENDANCE_OPEN_MINUTES_BEFORE * 60)
         ? date("H:i:s", $timestamp + ATTENDANCE_OPEN_MINUTES_BEFORE * 60)
@@ -125,6 +129,7 @@ try {
             "server_time" => date("Y-m-d H:i:s", $nowTs),
             "open_minutes_before" => ATTENDANCE_OPEN_MINUTES_BEFORE,
             "test_mode" => ATTENDANCE_TEST_MODE,
+            "is_sunday" => scheduleDayName($nowTs) === "Minggu",
         ]);
     }
 
@@ -191,6 +196,10 @@ try {
 
         $roomName = trim($_POST["room_name"] ?? "");
         $faceVerified = (($_POST["face_verified"] ?? "") === "1") ? 1 : 0;
+        $nowTs = time();
+        if (scheduleDayName($nowTs) === "Minggu") {
+            roomRespond(403, false, "Absensi tidak tersedia pada hari Minggu.");
+        }
 
         $scheduleId = isset($_POST["schedule_id"]) && ctype_digit((string) $_POST["schedule_id"]) ? (int) $_POST["schedule_id"] : 0;
         if ($scheduleId < 1) {
@@ -198,7 +207,7 @@ try {
         }
         // Validasi jadwal di server (hari & jam server), bukan dari browser.
         $activeSchedule = null;
-        foreach (findActiveSchedules($conn, time(), $roomName) as $candidate) {
+        foreach (findActiveSchedules($conn, $nowTs, $roomName) as $candidate) {
             if ((int) $candidate["Id"] === $scheduleId) {
                 $activeSchedule = $candidate;
                 break;

@@ -147,6 +147,7 @@ require __DIR__ . "/Student_Header.php";
     let scheduleLoadError = "";
     let openMinutesBefore = 15;
     let attendanceTestMode = false;
+    let attendanceSundayBlocked = false;
     let currentRoom = null;
     let gpsVerified = false;
     let gpsCheckInProgress = false;
@@ -444,6 +445,7 @@ require __DIR__ . "/Student_Header.php";
             scheduleLoadError = "";
             openMinutesBefore = result.open_minutes_before || openMinutesBefore;
             attendanceTestMode = result.test_mode === true;
+            attendanceSundayBlocked = result.is_sunday === true;
             attendanceTestModeNotice.hidden = !attendanceTestMode;
             attendanceTestModeNotice.textContent = attendanceTestMode
                 ? "MODE UJI COBA AKTIF: absensi dapat dilakukan kapan saja untuk jadwal terdaftar. Ruangan harus tetap terbuka, dan GPS, radius, serta verifikasi biometrik tetap diperiksa."
@@ -452,6 +454,7 @@ require __DIR__ . "/Student_Header.php";
             activeSchedules = [];
             scheduleLoadError = error.message || "Periksa koneksi dan sesi login.";
             attendanceTestMode = false;
+            attendanceSundayBlocked = false;
             attendanceTestModeNotice.hidden = true;
         }
         // Jangan mengubah pilihan saat mahasiswa sudah di tengah verifikasi.
@@ -482,11 +485,20 @@ require __DIR__ . "/Student_Header.php";
 
         const matches = activeSchedules.filter(item => String(item.RoomName).trim().toLowerCase() === roomName.trim().toLowerCase());
         if (matches.length === 0) {
-            scheduleSelect.add(new Option(attendanceTestMode ? "Tidak ada jadwal terdaftar" : "Tidak ada kelas berlangsung", ""));
+            scheduleSelect.add(new Option(
+                attendanceSundayBlocked
+                    ? "Absensi tidak tersedia hari Minggu"
+                    : attendanceTestMode
+                        ? "Tidak ada jadwal terdaftar"
+                        : "Tidak ada kelas berlangsung",
+                ""
+            ));
             scheduleSelect.disabled = true;
-            scheduleHint.textContent = attendanceTestMode
-                ? `Belum ada jadwal mata kuliah yang terdaftar di ${roomName}.`
-                : `Tidak ada mata kuliah di ${roomName} saat ini. Absensi dibuka ${openMinutesBefore} menit sebelum kelas dimulai sampai kelas selesai.`;
+            scheduleHint.textContent = attendanceSundayBlocked
+                ? "Absensi tidak tersedia pada hari Minggu."
+                : attendanceTestMode
+                    ? `Belum ada jadwal mata kuliah yang terdaftar di ${roomName}.`
+                    : `Tidak ada mata kuliah di ${roomName} saat ini. Absensi dibuka ${openMinutesBefore} menit sebelum kelas dimulai sampai kelas selesai.`;
         } else {
             if (matches.length > 1 || attendanceTestMode) scheduleSelect.add(new Option("Pilih mata kuliah", ""));
             matches.forEach(item => {

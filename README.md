@@ -111,7 +111,7 @@ WebAuthn hanya berjalan pada konteks aman: gunakan HTTPS untuk akses melalui jar
 - Mahasiswa wajib berada di dalam radius geofencing ruangan kelas (default: 50–100 meter) sebelum dapat melakukan absensi.
 - Jarak dihitung secara akurat menggunakan formula *Haversine* baik pada sisi client (real-time feedback) maupun pada sisi server (`Koneksi/Room.php`).
 - Koordinat dan jarak saat absensi dicatat ke tabel `class_attendance` untuk keperluan audit kehadiran.
-- Terdapat *Mode Uji Coba (Simulasi)* pada antarmuka absensi untuk memudahkan presentasi atau pengujian pada komputer desktop tanpa sensor GPS.
+- Mode uji absensi membuka jadwal mata kuliah di luar hari dan jam kuliah untuk keperluan pengujian; mode ini tidak menyimulasikan atau melewati pemeriksaan GPS.
 
 ## Mode offline & notifikasi
 
@@ -149,7 +149,7 @@ Catatan: database versi awal belum menghubungkan data absensi biometrik `class_a
 - `Koneksi/Save_Teacher_Course_Assignment.php` menerima POST dari admin dengan token CSRF, `dosen_username`, dan `schedule_ids[]`. Kirim `clear_assignments=1` tanpa daftar jadwal untuk menghapus seluruh jadwal dosen tersebut. Endpoint ini belum dihubungkan ke form dashboard admin; penugasan melalui UI masih dilakukan dengan mengisi `dosen_course_assignments`.
 - Jalankan `Koneksi/Migration_Student_Leave_Requests.sql` setelah `Setup_Database.sql` dan `Migration_Attendance_Schedule.sql` untuk menyiapkan penyimpanan permohonan Izin/Sakit per mahasiswa, jadwal, dan tanggal. Form dan endpoint pengajuan belum tersedia.
 - `Koneksi/Record_Attendance.php` adalah helper untuk jadwal aktif tertentu. Alur absensi yang berjalan tetap memakai validasi biometrik/lokasi dan pencatatan di `Koneksi/Room.php`; helper ini hanya boleh dipanggil setelah bukti tersebut tervalidasi.
-- Mode absensi normal hanya menampilkan jadwal pada hari yang sesuai, mulai 15 menit sebelum kelas hingga kelas selesai. Untuk uji radius di luar waktu jadwal, set environment variable `ATTENDANCE_TEST_MODE=true`; mode ini tidak aktif secara default dan tetap memerlukan ruangan terbuka, GPS aktual di dalam radius, dan verifikasi biometrik.
+- Mode uji absensi aktif secara default pada konfigurasi ini: mahasiswa dapat memilih jadwal mata kuliah terdaftar kapan saja, kecuali hari Minggu. Ruangan harus tetap terbuka dan GPS aktual di dalam radius serta verifikasi biometrik tetap diwajibkan. Untuk menonaktifkannya dan kembali ke jadwal normal (hari yang sesuai, 15 menit sebelum kelas hingga kelas selesai), set environment variable `ATTENDANCE_TEST_MODE=false`. Tetapkan `false` pada lingkungan produksi.
 - Zona waktu aplikasi dan koneksi database absensi ditetapkan ke WITA (`Asia/Makassar`, UTC+08:00) agar ringkasan harian, batas duplikasi, riwayat, dan ekspor menggunakan pergantian tanggal yang sama.
 
 ## Catatan verifikasi biometrik pada tahap pengembangan
