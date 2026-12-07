@@ -14,9 +14,12 @@ if ($historyDate !== "") {
 }
 
 $hasScheduleColumn = mysqli_num_rows(mysqli_query($conn, "SHOW COLUMNS FROM `class_attendance` LIKE 'ScheduleId'")) === 1;
+$hasCourseAttendance = mysqli_num_rows(mysqli_query($conn, "SHOW TABLES LIKE 'course_attendance'")) === 1;
+$scheduleIdSelect = $hasScheduleColumn ? "attendance.`ScheduleId`" : "NULL AS `ScheduleId`";
 $courseSelect = $hasScheduleColumn ? "schedules.`CourseName`" : "NULL AS `CourseName`";
 $courseJoin = $hasScheduleColumn ? "LEFT JOIN `class_schedules` AS schedules ON schedules.`Id` = attendance.`ScheduleId`" : "";
-$historySql = "SELECT attendance.`RoomName`, {$courseSelect}, attendance.`FingerprintVerified`,
+$historySql = "SELECT attendance.`Id` AS `AttendanceId`, {$scheduleIdSelect}, {$courseSelect},
+                      attendance.`RoomName`, attendance.`FingerprintVerified`,
                       attendance.`FaceVerified`, attendance.`VerifiedAt`
                FROM `class_attendance` AS attendance
                {$courseJoin}
@@ -38,8 +41,84 @@ $historyStatement = mysqli_prepare($conn, $historySql);
 mysqli_stmt_bind_param($historyStatement, $historyTypes, ...$historyParams);
 mysqli_stmt_execute($historyStatement);
 $historyResult = mysqli_stmt_get_result($historyStatement);
-$attendanceHistory = mysqli_fetch_all($historyResult, MYSQLI_ASSOC);
+$attendanceRows = mysqli_fetch_all($historyResult, MYSQLI_ASSOC);
 mysqli_stmt_close($historyStatement);
+
+$attendanceHistoryByKey = [];
+foreach ($attendanceRows as $attendance) {
+    $attendanceDate = substr($attendance["VerifiedAt"], 0, 10);
+    $key = $hasScheduleColumn && $attendance["ScheduleId"] !== null
+        ? (int) $attendance["ScheduleId"] . "|" . $attendanceDate
+        : "biometric|" . (int) $attendance["AttendanceId"];
+    $attendance["AttendanceDate"] = $attendanceDate;
+    $attendance["Status"] = "Hadir";
+    $attendance["MarkedBy"] = null;
+    $attendance["Source"] = "Biometrik";
+    $attendanceHistoryByKey[$key] = $attendance;
+}
+
+if ($hasCourseAttendance) {
+    $courseHistorySql = "SELECT records.`ScheduleId`, records.`AttendanceDate`, records.`Status`,
+                                records.`MarkedBy`, schedules.`CourseName`, schedules.`RoomName`
+                         FROM `course_attendance` AS records
+                         INNER JOIN `class_schedules` AS schedules ON schedules.`Id` = records.`ScheduleId`
+                         WHERE records.`Username` = ?";
+    $courseHistoryTypes = "s";
+    $courseHistoryParams = [$studentUsername];
+    if ($historyDate !== "") {
+        $courseHistorySql .= " AND records.`AttendanceDate` = ?";
+        $courseHistoryTypes .= "s";
+        $courseHistoryParams[] = $historyDate;
+    }
+    if ($roomFilter !== "") {
+        $courseHistorySql .= " AND schedules.`RoomName` = ?";
+        $courseHistoryTypes .= "s";
+        $courseHistoryParams[] = $roomFilter;
+    }
+    $courseHistorySql .= " ORDER BY records.`AttendanceDate` DESC LIMIT 200";
+    $courseHistoryStatement = mysqli_prepare($conn, $courseHistorySql);
+    mysqli_stmt_bind_param($courseHistoryStatement, $courseHistoryTypes, ...$courseHistoryParams);
+    mysqli_stmt_execute($courseHistoryStatement);
+    $courseHistoryResult = mysqli_stmt_get_result($courseHistoryStatement);
+    $courseHistoryRows = mysqli_fetch_all($courseHistoryResult, MYSQLI_ASSOC);
+    mysqli_stmt_close($courseHistoryStatement);
+
+    foreach ($courseHistoryRows as $courseRecord) {
+        $key = (int) $courseRecord["ScheduleId"] . "|" . $courseRecord["AttendanceDate"];
+        if (isset($attendanceHistoryByKey[$key])) {
+            $attendanceHistoryByKey[$key]["Status"] = $courseRecord["Status"];
+            $attendanceHistoryByKey[$key]["MarkedBy"] = $courseRecord["MarkedBy"];
+            if ($courseRecord["MarkedBy"] !== $studentUsername) {
+                $attendanceHistoryByKey[$key]["Source"] = "Dosen dan biometrik";
+            }
+            continue;
+        }
+
+        $attendanceHistoryByKey[$key] = [
+            "AttendanceId" => null,
+            "ScheduleId" => $courseRecord["ScheduleId"],
+            "CourseName" => $courseRecord["CourseName"],
+            "RoomName" => $courseRecord["RoomName"],
+            "FingerprintVerified" => 0,
+            "FaceVerified" => 0,
+            "VerifiedAt" => null,
+            "AttendanceDate" => $courseRecord["AttendanceDate"],
+            "Status" => $courseRecord["Status"],
+            "MarkedBy" => $courseRecord["MarkedBy"],
+            "Source" => $courseRecord["MarkedBy"] === $studentUsername ? "Mahasiswa" : "Dosen",
+        ];
+    }
+}
+
+$attendanceHistory = array_values($attendanceHistoryByKey);
+usort($attendanceHistory, static function ($first, $second) {
+    $dateOrder = strcmp($second["AttendanceDate"], $first["AttendanceDate"]);
+    if ($dateOrder !== 0) {
+        return $dateOrder;
+    }
+    return strcmp((string) $second["VerifiedAt"], (string) $first["VerifiedAt"]);
+});
+$attendanceHistory = array_slice($attendanceHistory, 0, 200);
 
 $roomResult = mysqli_query($conn, "SELECT DISTINCT `RoomName` FROM `class_rooms` ORDER BY `RoomName`");
 $historyRooms = mysqli_fetch_all($roomResult, MYSQLI_ASSOC);
@@ -82,16 +161,19 @@ require __DIR__ . "/Student_Header.php";
         <div class="attendance-table-wrap">
             <table class="attendance-table">
                 <thead>
-                    <tr><th>Mata kuliah</th><th>Ruangan</th><th>Sidik jari</th><th>Wajah</th><th>Waktu</th></tr>
+                    <tr><th>Tanggal</th><th>Mata kuliah</th><th>Ruangan</th><th>Status</th><th>Sumber</th><th>Sidik jari</th><th>Wajah</th><th>Waktu</th></tr>
                 </thead>
                 <tbody>
                     <?php foreach ($attendanceHistory as $attendance): ?>
                         <tr>
+                            <td><?= studentEscape($attendance["AttendanceDate"]) ?></td>
                             <td><?= $attendance["CourseName"] !== null ? studentEscape($attendance["CourseName"]) : "-" ?></td>
                             <td><?= studentEscape($attendance["RoomName"]) ?></td>
-                            <td><?= $attendance["FingerprintVerified"] ? "Tercatat" : "Tidak tercatat" ?></td>
-                            <td><?= $attendance["FaceVerified"] ? "Tercatat" : "Tidak tercatat" ?></td>
-                            <td><?= studentEscape($attendance["VerifiedAt"]) ?></td>
+                            <td><?= studentEscape($attendance["Status"]) ?></td>
+                            <td><?= studentEscape($attendance["Source"]) ?></td>
+                            <td><?= $attendance["FingerprintVerified"] ? "Tercatat" : "-" ?></td>
+                            <td><?= $attendance["FaceVerified"] ? "Tercatat" : "-" ?></td>
+                            <td><?= $attendance["VerifiedAt"] ? studentEscape($attendance["VerifiedAt"]) : "-" ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
