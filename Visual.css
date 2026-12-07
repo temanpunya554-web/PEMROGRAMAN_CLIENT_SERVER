@@ -5228,6 +5228,7 @@ select {
   display: flex;
   align-items: center;
   gap: 16px;
+  min-height: 82px;
 }
 
 .dashboard-menu-toggle {
@@ -5262,6 +5263,13 @@ select {
 
 .student-app-header .logo {
   margin-right: auto;
+}
+
+.student-app-header .logo-image {
+  width: 140px;
+  height: 70px;
+  flex: 0 0 140px;
+  border-radius: 10px;
 }
 
 .student-app-header .student-account-actions {
@@ -5483,8 +5491,22 @@ body.dashboard-menu-open .dashboard-menu-backdrop {
   outline-offset: 3px;
 }
 
+@media (max-width: 768px) {
+  .student-app-header-inner {
+    min-height: 74px;
+    gap: 12px;
+  }
+
+  .student-app-header .logo-image {
+    width: 132px;
+    height: 66px;
+    flex-basis: 132px;
+  }
+}
+
 @media (max-width: 520px) {
   .student-app-header-inner {
+    min-height: 68px;
     gap: 10px;
   }
 
@@ -5495,9 +5517,9 @@ body.dashboard-menu-open .dashboard-menu-backdrop {
   }
 
   .student-app-header .logo-image {
-    width: 122px;
-    height: 62px;
-    flex-basis: 122px;
+    width: 112px;
+    height: 56px;
+    flex-basis: 112px;
   }
 
   .student-app-header .logo {

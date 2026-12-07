@@ -32,7 +32,7 @@ $studentPageIcons = [
     <meta name="theme-color" content="#223a6f" />
     <title><?= studentEscape($studentPageTitles[$activeStudentPage] ?? "Mahasiswa") ?> | Absensi Kampus</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../siabak-favicon.png?v=20261125" />
-    <link rel="stylesheet" href="../Visual.css?v=20261207-dashboard-drawer-v3" />
+    <link rel="stylesheet" href="../Visual.css?v=20261207-dashboard-logo-v4" />
     <script src="Dashboard_Navigation.js" defer></script>
 </head>
 <body class="home-page student-app">
@@ -45,7 +45,6 @@ $studentPageIcons = [
             </button>
             <a class="logo" href="Beranda.php" aria-label="Beranda Mahasiswa">
                 <img src="../Logo SIABAK Akademik Modern.png" alt="" class="logo-image" />
-                <span>Absensi Kampus</span>
             </a>
             <div class="student-account-actions">
                 <span class="session-user"><?= studentEscape($studentDisplayName) ?></span>
