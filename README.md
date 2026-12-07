@@ -56,6 +56,10 @@ Aktifkan ekstensi `curl` pada PHP XAMPP dan atur variabel OAuth yang sama di env
 - **Dosen:** membuka atau mengunci lima ruangan.
 - **Admin:** memantau persentase data akun, membaca dan mengubah data Mahasiswa dan Dosen, serta melihat status ruangan dan riwayat absensi.
 
+## Navigasi dashboard
+
+Menu dashboard Mahasiswa, Dosen, dan Admin dibuka dari tombol hamburger di header. Panel drawer meluncur dari sisi kiri dan dapat ditutup dengan tombol panah, klik area di luar panel, tombol `Escape`, atau setelah memilih menu, sehingga area konten tetap luas di desktop maupun perangkat kecil.
+
 ## Menetapkan role
 
 ```sql

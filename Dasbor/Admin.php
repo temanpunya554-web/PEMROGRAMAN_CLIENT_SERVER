@@ -265,11 +265,17 @@ function renderPercentList($counts)
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard Operator | Absensi Kampus</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../siabak-favicon.png?v=20261125" />
-    <link rel="stylesheet" href="../Visual.css?v=20261202-premium-interaction" />
+    <link rel="stylesheet" href="../Visual.css?v=20261207-dashboard-drawer-v3" />
+    <script src="Dashboard_Navigation.js" defer></script>
 </head>
 <body class="home-page student-app admin-app">
 <header class="header student-app-header">
     <div class="student-app-header-inner">
+        <button class="dashboard-menu-toggle" type="button" aria-expanded="false"
+                aria-controls="dashboard-navigation" aria-label="Buka menu navigasi"
+                data-dashboard-menu-toggle>
+            <span></span><span></span><span></span>
+        </button>
         <a class="logo" href="Admin.php">
             <img src="../Logo SIABAK Akademik Modern.png" alt="" class="logo-image" />
             <span>Absensi Kampus</span>
@@ -282,16 +288,59 @@ function renderPercentList($counts)
         </div>
     </div>
 </header>
+<button class="dashboard-menu-backdrop" type="button" aria-label="Tutup menu navigasi"
+        tabindex="-1" data-dashboard-menu-close></button>
 
 <main class="student-app-layout admin-app-layout">
-    <nav class="student-app-nav admin-app-nav" aria-label="Menu operator">
-        <a href="#ringkasan">Ringkasan</a>
-        <a href="#persentase">Persentase</a>
-        <a href="#data-akun">Data Akun</a>
-        <a href="#penugasan-dosen">Penugasan Dosen</a> <!-- [TAMBAHAN CLAUDE] poin c -->
-        <a href="#ruangan">Ruangan</a>
-        <a href="#absensi">Absensi</a>
-        <a href="#pesan-bantuan">Pesan & Bantuan <span id="admin-nav-chat-badge" class="nav-chat-badge" hidden>0</span></a>
+    <nav id="dashboard-navigation" class="student-app-nav admin-app-nav dashboard-sidebar"
+         aria-label="Menu operator" aria-hidden="true" inert data-dashboard-navigation>
+        <div class="dashboard-sidebar-heading">
+            <div class="dashboard-sidebar-brand">
+                <img src="../siabak-favicon.png" alt="" />
+                <span><strong>SIABAK</strong><small>PANEL OPERATOR</small></span>
+            </div>
+            <button class="dashboard-menu-close" type="button" aria-label="Tutup menu navigasi"
+                    data-dashboard-menu-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+        </div>
+        <p class="dashboard-sidebar-caption">Navigasi utama</p>
+        <a class="dashboard-nav-link" href="#ringkasan">
+            <span class="dashboard-nav-icon" aria-hidden="true">📊</span>
+            <span class="dashboard-nav-label">Ringkasan</span>
+            <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </a>
+        <a class="dashboard-nav-link" href="#persentase">
+            <span class="dashboard-nav-icon" aria-hidden="true">📈</span>
+            <span class="dashboard-nav-label">Persentase</span>
+            <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </a>
+        <a class="dashboard-nav-link" href="#data-akun">
+            <span class="dashboard-nav-icon" aria-hidden="true">👥</span>
+            <span class="dashboard-nav-label">Data Akun</span>
+            <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </a>
+        <a class="dashboard-nav-link" href="#penugasan-dosen">
+            <span class="dashboard-nav-icon" aria-hidden="true">🧑‍🏫</span>
+            <span class="dashboard-nav-label">Penugasan Dosen</span>
+            <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </a>
+        <a class="dashboard-nav-link" href="#ruangan">
+            <span class="dashboard-nav-icon" aria-hidden="true">🏢</span>
+            <span class="dashboard-nav-label">Ruangan</span>
+            <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </a>
+        <a class="dashboard-nav-link" href="#absensi">
+            <span class="dashboard-nav-icon" aria-hidden="true">✅</span>
+            <span class="dashboard-nav-label">Absensi</span>
+            <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </a>
+        <a class="dashboard-nav-link" href="#pesan-bantuan">
+            <span class="dashboard-nav-icon" aria-hidden="true">💬</span>
+            <span class="dashboard-nav-label">Pesan &amp; Bantuan</span>
+            <span id="admin-nav-chat-badge" class="nav-chat-badge" hidden>0</span>
+            <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </a>
     </nav>
     <div class="student-app-content admin-app-content">
       <div class="admin-dashboard home-container">

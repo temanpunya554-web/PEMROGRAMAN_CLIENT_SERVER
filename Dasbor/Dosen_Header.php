@@ -15,6 +15,14 @@ $dosenPageLinks = [
     "profile" => ["Dosen_Profil.php", "Profil"],
     "leave" => ["Dosen_Izin.php", "Izin / Sakit"], // [TAMBAHAN CLAUDE] poin d
 ];
+$dosenPageIcons = [
+    "rooms" => "🚪",
+    "schedule" => "📅",
+    "history" => "🕘",
+    "attendance" => "✅",
+    "profile" => "👤",
+    "leave" => "🩺",
+];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -24,11 +32,17 @@ $dosenPageLinks = [
     <meta name="theme-color" content="#223a6f" />
     <title><?= dosenEscape($dosenPageTitles[$activeDosenPage] ?? "Dosen") ?> | Absensi Kampus</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../siabak-favicon.png?v=20261125" />
-    <link rel="stylesheet" href="../Visual.css?v=20261202-premium-interaction" />
+    <link rel="stylesheet" href="../Visual.css?v=20261207-dashboard-drawer-v3" />
+    <script src="Dashboard_Navigation.js" defer></script>
 </head>
 <body class="home-page student-app dosen-app">
     <header class="header student-app-header">
         <div class="student-app-header-inner">
+            <button class="dashboard-menu-toggle" type="button" aria-expanded="false"
+                    aria-controls="dashboard-navigation" aria-label="Buka menu navigasi"
+                    data-dashboard-menu-toggle>
+                <span></span><span></span><span></span>
+            </button>
             <a class="logo" href="Dosen.php" aria-label="Beranda Dosen">
                 <img src="../Logo SIABAK Akademik Modern.png" alt="" class="logo-image" />
                 <span>Absensi Kampus</span>
@@ -41,12 +55,28 @@ $dosenPageLinks = [
             </div>
         </div>
     </header>
+    <button class="dashboard-menu-backdrop" type="button" aria-label="Tutup menu navigasi"
+            tabindex="-1" data-dashboard-menu-close></button>
     <main class="student-app-layout">
-        <nav class="student-app-nav dosen-app-nav" aria-label="Menu dosen">
+        <nav id="dashboard-navigation" class="student-app-nav dosen-app-nav dashboard-sidebar"
+             aria-label="Menu dosen" aria-hidden="true" inert data-dashboard-navigation>
+            <div class="dashboard-sidebar-heading">
+                <div class="dashboard-sidebar-brand">
+                    <img src="../siabak-favicon.png" alt="" />
+                    <span><strong>SIABAK</strong><small>MENU DOSEN</small></span>
+                </div>
+                <button class="dashboard-menu-close" type="button" aria-label="Tutup menu navigasi"
+                        data-dashboard-menu-close>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+                </button>
+            </div>
+            <p class="dashboard-sidebar-caption">Navigasi utama</p>
             <?php foreach ($dosenPageLinks as $pageKey => $pageLink): ?>
-                <a href="<?= dosenEscape($pageLink[0]) ?>"
+                <a class="dashboard-nav-link" href="<?= dosenEscape($pageLink[0]) ?>"
                    <?= $activeDosenPage === $pageKey ? 'aria-current="page"' : "" ?>>
-                    <?= dosenEscape($pageLink[1]) ?>
+                    <span class="dashboard-nav-icon" aria-hidden="true"><?= $dosenPageIcons[$pageKey] ?></span>
+                    <span class="dashboard-nav-label"><?= dosenEscape($pageLink[1]) ?></span>
+                    <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
                 </a>
             <?php endforeach; ?>
         </nav>
