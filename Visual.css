@@ -5535,3 +5535,164 @@ body.dashboard-menu-open .dashboard-menu-backdrop {
     transition: none;
   }
 }
+
+/* Landing page interaction polish */
+@keyframes home-ui-enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.home-page:not(.student-app) .nav-menu a {
+  position: relative;
+}
+
+.home-page:not(.student-app) .nav-menu a::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #0ab6bf, #7de6e3);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.home-page:not(.student-app) .nav-menu a:hover::after,
+.home-page:not(.student-app) .nav-menu a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.home-page:not(.student-app) .community-hero-note {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(195, 234, 239, 0.62);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(226, 248, 249, 0.82));
+  box-shadow: 0 24px 60px rgba(0, 15, 36, 0.2);
+  backdrop-filter: blur(14px);
+}
+
+.home-page:not(.student-app) .community-note-mark {
+  background: linear-gradient(145deg, #0caab5, #126b91);
+  box-shadow: 0 9px 22px rgba(8, 135, 157, 0.24);
+}
+
+.home-page:not(.student-app) .community-card {
+  overflow: hidden;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.home-page:not(.student-app) .community-card::before {
+  position: absolute;
+  top: 0;
+  right: 28px;
+  left: 28px;
+  height: 3px;
+  border-radius: 0 0 99px 99px;
+  background: linear-gradient(90deg, #08a8b5, #7de6e3);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.home-page:not(.student-app) .community-card:hover,
+.home-page:not(.student-app) .community-card:focus-within {
+  border-color: rgba(8, 168, 181, 0.42);
+}
+
+.home-page:not(.student-app) .community-card:hover::before,
+.home-page:not(.student-app) .community-card:focus-within::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.home-page:not(.student-app) .service-card {
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.home-page:not(.student-app) .service-card:focus-visible,
+.home-page:not(.student-app) .nav-button:focus-visible,
+.home-page:not(.student-app) .home-actions a:focus-visible,
+.home-page:not(.student-app) .home-actions button:focus-visible,
+.home-page:not(.student-app) .close-button:focus-visible {
+  outline: 3px solid rgba(20, 190, 195, 0.65);
+  outline-offset: 3px;
+}
+
+.home-page:not(.student-app) .login-box input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #e5f7f6;
+  color: #087f8d;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.home-page:not(.student-app) .login-box input[type="file"]::file-selector-button:hover {
+  background: #d3f0ef;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-page:not(.student-app) .community-hero-copy > *,
+  .home-page:not(.student-app) .community-hero-note,
+  .home-page:not(.student-app) .community-intro .home-section-heading,
+  .home-page:not(.student-app) .community-intro .home-section-copy,
+  .home-page:not(.student-app) .community-card {
+    animation: home-ui-enter 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .home-page:not(.student-app) .community-hero-copy > :nth-child(2),
+  .home-page:not(.student-app) .community-intro .home-section-copy,
+  .home-page:not(.student-app) .community-card:nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .home-page:not(.student-app) .community-hero-copy > :nth-child(3),
+  .home-page:not(.student-app) .community-card:nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  .home-page:not(.student-app) .community-hero-copy > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-page:not(.student-app) .community-hero-note {
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .home-page:not(.student-app) .community-hero-note:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 70px rgba(0, 15, 36, 0.26);
+  }
+
+  .home-page:not(.student-app) .service-card:hover {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page:not(.student-app) .nav-menu a::after,
+  .home-page:not(.student-app) .community-card,
+  .home-page:not(.student-app) .community-card::before,
+  .home-page:not(.student-app) .service-card,
+  .home-page:not(.student-app) .login-box input[type="file"]::file-selector-button {
+    transition: none;
+  }
+}
