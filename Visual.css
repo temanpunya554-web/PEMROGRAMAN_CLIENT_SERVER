@@ -8275,3 +8275,248 @@ body.dosen-dashboard-home .dosen-room-intro {
     transform: none;
   }
 }
+
+body.student-app:not(.admin-app):not(.dosen-app) {
+  --dashboard-accent: #1bc7bd;
+  --dashboard-accent-deep: #087f8d;
+  --dashboard-glow: 8, 168, 181;
+}
+
+body.student-app.dosen-app {
+  --dashboard-accent: #83aaff;
+  --dashboard-accent-deep: #3e6fbd;
+  --dashboard-glow: 70, 119, 200;
+}
+
+body.student-app.admin-app {
+  --dashboard-accent: #f2c76f;
+  --dashboard-accent-deep: #a76e19;
+  --dashboard-glow: 210, 154, 53;
+}
+
+body.student-app .student-app-content {
+  background:
+    radial-gradient(ellipse at 96% 0, rgba(var(--dashboard-glow), 0.09), transparent 30%),
+    linear-gradient(180deg, #f5f9fb, #f8fafc 58%, #f5f8fb);
+}
+
+.student-app-nav.dashboard-sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(var(--dashboard-glow), 0.16), transparent 34%),
+    linear-gradient(155deg, #081b32 0%, #0c2e49 65%, #104251 100%);
+  box-shadow: 18px 0 48px rgba(6, 21, 39, 0.3);
+}
+
+.student-app-nav.dashboard-sidebar .dashboard-sidebar-heading {
+  border-bottom-color: rgba(224, 242, 248, 0.16);
+}
+
+.student-app-nav.dashboard-sidebar .dashboard-sidebar-brand {
+  color: #f4fbff;
+}
+
+.student-app-nav.dashboard-sidebar .dashboard-sidebar-brand small,
+.student-app-nav.dashboard-sidebar .dashboard-sidebar-caption {
+  color: #a8c3d1;
+}
+
+.student-app-nav.dashboard-sidebar .dashboard-menu-close {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #eaf5fa;
+}
+
+.student-app-nav.dashboard-sidebar .dashboard-menu-close:hover {
+  background: rgba(var(--dashboard-glow), 0.24);
+  color: #ffffff;
+}
+
+.student-app-nav.dashboard-sidebar a.dashboard-nav-link {
+  border: 1px solid transparent;
+  color: #d3e2e9;
+}
+
+.student-app-nav.dashboard-sidebar .dashboard-nav-icon {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--dashboard-accent);
+}
+
+.student-app-nav.dashboard-sidebar a.dashboard-nav-link:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.student-app-nav.dashboard-sidebar a.dashboard-nav-link[aria-current="page"] {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(110deg, var(--dashboard-accent-deep), var(--dashboard-accent));
+  color: #ffffff;
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.2);
+}
+
+.student-app-nav.dashboard-sidebar .dashboard-nav-link[aria-current="page"] .dashboard-nav-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.student-app-nav.dashboard-sidebar .dashboard-nav-link[aria-current="page"] .dashboard-nav-arrow {
+  color: #ffffff;
+}
+
+.student-app-content :is(.student-content-panel, .admin-panel) {
+  border: 1px solid rgba(16, 54, 80, 0.09);
+  border-top: 3px solid rgba(var(--dashboard-glow), 0.72);
+  background: linear-gradient(155deg, #ffffff, #fbfdff);
+  box-shadow: 0 14px 36px rgba(15, 42, 69, 0.07), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.student-app-content .attendance-table thead th {
+  border-color: rgba(255, 255, 255, 0.13);
+  background: linear-gradient(110deg, #103650, #176579);
+  color: #f6fcff;
+}
+
+.student-app-content .attendance-table tbody tr:hover {
+  background: rgba(var(--dashboard-glow), 0.065);
+}
+
+.student-dashboard-home .student-summary-card {
+  --card-glow: 8, 168, 181;
+  position: relative;
+  border-color: rgba(var(--card-glow), 0.19);
+  background:
+    radial-gradient(circle at 100% 0, rgba(var(--card-glow), 0.15), transparent 42%),
+    linear-gradient(145deg, #ffffff, #f8fbfc);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.student-dashboard-home .student-summary-card:nth-child(2) {
+  --card-glow: 57, 133, 197;
+}
+
+.student-dashboard-home .student-summary-card:nth-child(3) {
+  --card-glow: 122, 96, 180;
+}
+
+.student-dashboard-home .student-summary-card::after,
+.admin-dashboard-home .admin-stat-card:not(.admin-stat-total)::after {
+  position: absolute;
+  z-index: 0;
+  top: -54px;
+  right: -42px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--card-glow), 0.18), rgba(var(--card-glow), 0) 70%);
+  content: "";
+  pointer-events: none;
+}
+
+.student-dashboard-home .student-summary-card > *,
+.admin-dashboard-home .admin-stat-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.admin-dashboard-home .admin-stat-card:not(.admin-stat-total) {
+  --card-glow: 8, 168, 181;
+  position: relative;
+  border-color: rgba(var(--card-glow), 0.2);
+  background:
+    radial-gradient(circle at 100% 0, rgba(var(--card-glow), 0.13), transparent 44%),
+    linear-gradient(145deg, #ffffff, #f8fbfc);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.admin-dashboard-home .admin-stat-card:nth-child(2) {
+  --card-glow: 57, 133, 197;
+}
+
+.admin-dashboard-home .admin-stat-card:nth-child(3) {
+  --card-glow: 122, 96, 180;
+}
+
+.admin-dashboard-home .admin-stat-card:nth-child(4) {
+  --card-glow: 212, 148, 43;
+}
+
+.admin-dashboard-home .admin-percent-block {
+  border-color: rgba(var(--dashboard-glow), 0.18);
+  background:
+    radial-gradient(circle at 100% 0, rgba(var(--dashboard-glow), 0.08), transparent 52%),
+    #fbfdfe;
+}
+
+body.student-app:not(.admin-app):not(.dosen-app) .student-page-heading:not(.dosen-room-intro) {
+  background-image:
+    linear-gradient(90deg, #0b2842 0%, rgba(11, 40, 66, 0.96) 38%, rgba(11, 40, 66, 0.7) 68%, rgba(11, 40, 66, 0.22) 100%),
+    linear-gradient(0deg, rgba(11, 40, 66, 0.84), rgba(11, 40, 66, 0) 72%),
+    url("login_mahasiswa.png"),
+    linear-gradient(120deg, #0b2842, #104763 62%, #087b83);
+  background-position: center, center, right -8px top, center;
+  background-size: cover, cover, auto 158%, cover;
+  background-repeat: no-repeat;
+}
+
+body.student-app.dosen-app .student-page-heading.dosen-dashboard-intro {
+  background-image:
+    linear-gradient(90deg, #10243f 0%, rgba(16, 36, 63, 0.96) 38%, rgba(16, 36, 63, 0.7) 68%, rgba(16, 36, 63, 0.22) 100%),
+    linear-gradient(0deg, rgba(16, 36, 63, 0.84), rgba(16, 36, 63, 0) 72%),
+    url("login_dosen.png"),
+    linear-gradient(120deg, #10243f, #214a76 62%, #246c66);
+  background-position: center, center, right -8px top, center;
+  background-size: cover, cover, auto 158%, cover;
+  background-repeat: no-repeat;
+}
+
+body.admin-app .admin-heading {
+  background-image:
+    linear-gradient(90deg, #29233d 0%, rgba(41, 35, 61, 0.96) 38%, rgba(41, 35, 61, 0.72) 68%, rgba(41, 35, 61, 0.24) 100%),
+    linear-gradient(0deg, rgba(41, 35, 61, 0.84), rgba(41, 35, 61, 0) 72%),
+    url("login_operator.png"),
+    linear-gradient(120deg, #29233d, #4c3868 62%, #72513e);
+  background-position: center, center, right -8px top, center;
+  background-size: cover, cover, auto 158%, cover;
+  background-repeat: no-repeat;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .student-app-nav.dashboard-sidebar a.dashboard-nav-link:hover {
+    transform: translateX(4px);
+  }
+
+  .student-dashboard-home .student-summary-card:hover,
+  .admin-dashboard-home .admin-stat-card:hover {
+    border-color: rgba(var(--dashboard-glow), 0.36);
+    box-shadow: 0 20px 42px rgba(15, 42, 69, 0.12);
+  }
+}
+
+.student-app-nav.dashboard-sidebar .dashboard-nav-link:focus-visible,
+.student-dashboard-home .student-summary-card a:focus-visible,
+.admin-dashboard-home .admin-stat-card a:focus-visible {
+  outline: 3px solid var(--dashboard-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  body.student-app:not(.admin-app):not(.dosen-app) .student-page-heading:not(.dosen-room-intro),
+  body.student-app.dosen-app .student-page-heading.dosen-dashboard-intro,
+  body.admin-app .admin-heading {
+    background-position: center, center, right -38px top, center;
+    background-size: cover, cover, auto 132%, cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-dashboard-home .student-summary-card,
+  .admin-dashboard-home .admin-stat-card:not(.admin-stat-total),
+  .student-app-nav.dashboard-sidebar a.dashboard-nav-link {
+    transition: none;
+  }
+
+  .student-app-nav.dashboard-sidebar a.dashboard-nav-link:hover {
+    transform: none;
+  }
+}
