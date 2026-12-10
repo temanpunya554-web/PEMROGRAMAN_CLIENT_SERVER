@@ -20,7 +20,7 @@ $courseOverview = mysqli_fetch_all($overviewResult, MYSQLI_ASSOC);
 mysqli_stmt_close($overviewStatement);
 require __DIR__ . "/Dosen_Header.php";
 ?>
-<section class="student-page-heading">
+<section class="student-page-heading dosen-dashboard-intro">
     <p class="home-eyebrow">PANEL DOSEN</p>
     <h1>Dashboard dosen</h1>
     <p>Kelola akses ruangan dan pantau kehadiran mahasiswa pada setiap mata kuliah.</p>
@@ -40,7 +40,7 @@ require __DIR__ . "/Dosen_Header.php";
     <?php endif; ?>
 </section>
 
-<section class="student-page-heading">
+<section class="student-page-heading dosen-room-intro">
     <p class="home-eyebrow">PANEL DOSEN</p>
     <h1>Kontrol akses ruangan</h1>
     <p>Buka atau kunci ruangan untuk mengatur akses mahasiswa melalui sidik jari dan pengenalan wajah.</p>

@@ -265,10 +265,10 @@ function renderPercentList($counts)
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard Operator | Absensi Kampus</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../siabak-favicon.png?v=20261125" />
-    <link rel="stylesheet" href="../Visual.css?v=20261207-dashboard-logo-v4" />
+    <link rel="stylesheet" href="../Visual.css?v=20261210-dashboard-redesign-v1" />
     <script src="Dashboard_Navigation.js" defer></script>
 </head>
-<body class="home-page student-app admin-app">
+<body class="home-page student-app admin-app admin-dashboard-home">
 <header class="header student-app-header">
     <div class="student-app-header-inner">
         <button class="dashboard-menu-toggle" type="button" aria-expanded="false"

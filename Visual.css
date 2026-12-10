@@ -6556,3 +6556,379 @@ body.dashboard-menu-open .dashboard-menu-backdrop {
     transition: none;
   }
 }
+
+.student-dashboard-home .student-page-heading,
+.dosen-dashboard-home .dosen-dashboard-intro,
+.admin-dashboard-home .admin-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: clamp(26px, 4vw, 38px);
+  border: 1px solid rgba(204, 239, 241, 0.22);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 87% 14%, rgba(80, 219, 214, 0.18), transparent 30%),
+    linear-gradient(120deg, #0b2842, #104763 62%, #087b83);
+  box-shadow: 0 22px 48px rgba(9, 41, 63, 0.16);
+}
+
+.student-dashboard-home .student-page-heading::after,
+.dosen-dashboard-home .dosen-dashboard-intro::after,
+.admin-dashboard-home .admin-heading::after {
+  position: absolute;
+  z-index: -1;
+  top: -116px;
+  right: -78px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(199, 250, 246, 0.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(199, 250, 246, 0.035), 0 0 0 58px rgba(199, 250, 246, 0.025);
+  content: "";
+}
+
+.student-dashboard-home .student-page-heading > *,
+.dosen-dashboard-home .dosen-dashboard-intro > *,
+.admin-dashboard-home .admin-heading > * {
+  position: relative;
+  z-index: 1;
+}
+
+.student-dashboard-home .student-page-heading .home-eyebrow,
+.dosen-dashboard-home .dosen-dashboard-intro .home-eyebrow,
+.admin-dashboard-home .admin-heading .home-eyebrow {
+  color: #82e5de;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.student-dashboard-home .student-page-heading h1,
+.dosen-dashboard-home .dosen-dashboard-intro h1,
+.admin-dashboard-home .admin-heading h1 {
+  max-width: 760px;
+  margin: 10px 0;
+  color: #f5fcff;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.12;
+}
+
+.student-dashboard-home .student-page-heading > p:last-child,
+.dosen-dashboard-home .dosen-dashboard-intro > p:not(:last-child),
+.admin-dashboard-home .admin-heading > p:last-child {
+  max-width: 680px;
+  color: rgba(232, 247, 250, 0.82);
+  line-height: 1.7;
+}
+
+.student-dashboard-home .student-summary-grid {
+  gap: 14px;
+}
+
+.student-dashboard-home .student-summary-card {
+  position: relative;
+  min-height: 162px;
+  box-sizing: border-box;
+  gap: 13px;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid #e1eaef;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff, #f8fbfc);
+}
+
+.student-dashboard-home .student-summary-card::before {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 42px;
+  height: 3px;
+  border-radius: 0 0 99px 99px;
+  background: linear-gradient(90deg, #08a8b5, #72dfd8);
+  content: "";
+}
+
+.student-dashboard-home .student-summary-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #3985c5, #8bc7ed);
+}
+
+.student-dashboard-home .student-summary-card:nth-child(3)::before {
+  background: linear-gradient(90deg, #7a60b4, #c0a3e8);
+}
+
+.student-dashboard-home .student-summary-card > span {
+  color: #607989;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.student-dashboard-home .student-summary-card strong {
+  color: #103650;
+  font-size: clamp(23px, 2.4vw, 30px);
+  line-height: 1.15;
+}
+
+.student-dashboard-home .student-summary-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: #087e8d;
+  text-decoration: none;
+}
+
+.student-dashboard-home .student-summary-card a::after {
+  content: "→";
+  transition: transform 160ms ease;
+}
+
+.student-dashboard-home .student-summary-card a:hover::after {
+  transform: translateX(3px);
+}
+
+.student-dashboard-home .student-content-panel,
+.dosen-dashboard-home .student-content-panel {
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 22px;
+  background: linear-gradient(155deg, #ffffff, #fbfdfe);
+}
+
+.student-dashboard-home .student-panel-heading h2 {
+  font-size: clamp(19px, 2vw, 23px);
+}
+
+.student-dashboard-home .attendance-table {
+  min-width: 620px;
+}
+
+.student-dashboard-home .student-quick-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 13px;
+  background: #f8fbfc;
+  text-decoration: none;
+}
+
+.student-dashboard-home .student-quick-links a::after {
+  content: "↗";
+  font-size: 12px;
+}
+
+.dosen-dashboard-home .dosen-dashboard-intro .home-button {
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: #ffffff;
+  color: #087e8d;
+  box-shadow: 0 8px 20px rgba(3, 29, 48, 0.16);
+  text-decoration: none;
+}
+
+.dosen-dashboard-home .dosen-dashboard-intro .home-button:hover {
+  background: #e9fbf9;
+}
+
+.dosen-dashboard-home .dosen-room-intro {
+  margin: 34px 0 16px;
+  padding: 20px 24px;
+  border-left: 3px solid #0aa9b5;
+  border-radius: 0 18px 18px 0;
+  background: linear-gradient(100deg, #eaf8f7, rgba(234, 248, 247, 0));
+}
+
+.dosen-dashboard-home .dosen-room-intro .home-eyebrow {
+  color: #078b93;
+}
+
+.dosen-dashboard-home .dosen-room-intro h1 {
+  margin: 0 0 7px;
+  color: #103650;
+  font-size: clamp(22px, 2.6vw, 28px);
+}
+
+.dosen-dashboard-home .dosen-room-intro > p:last-child {
+  max-width: 720px;
+  margin-bottom: 0;
+  color: #647d8c;
+  line-height: 1.6;
+}
+
+.dosen-dashboard-home .student-panel-heading h2 {
+  font-size: clamp(19px, 2vw, 23px);
+}
+
+.dosen-dashboard-home .room-status {
+  display: inline-flex;
+  min-height: 0;
+  align-items: center;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border: 1px solid #d5efeb;
+  border-radius: 12px;
+  background: #effaf8;
+  color: #087e78;
+  font-size: 13px;
+}
+
+.dosen-dashboard-home .room-grid {
+  gap: 14px;
+}
+
+.dosen-dashboard-home .room-card {
+  border-color: #e1eaef;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(8, 168, 181, 0.07), transparent 34%),
+    #ffffff;
+}
+
+.dosen-dashboard-home .room-badge {
+  padding: 7px 11px;
+}
+
+.dosen-dashboard-home .room-action {
+  min-height: 44px;
+  border-radius: 12px;
+  box-shadow: 0 7px 16px rgba(8, 126, 141, 0.16);
+}
+
+.admin-dashboard-home .admin-dashboard {
+  padding-top: 6px;
+}
+
+.admin-dashboard-home .admin-heading {
+  margin-bottom: 20px;
+}
+
+.admin-dashboard-home .admin-heading h1 {
+  font-size: clamp(28px, 3.3vw, 38px);
+}
+
+.admin-dashboard-home .admin-stat-grid {
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.admin-dashboard-home .admin-stat-card {
+  position: relative;
+  min-height: 158px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 23px;
+  border-color: #e1eaef;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #f8fbfc);
+}
+
+.admin-dashboard-home .admin-stat-card::before {
+  position: absolute;
+  top: 0;
+  right: 22px;
+  left: 22px;
+  height: 3px;
+  border-radius: 0 0 99px 99px;
+  background: linear-gradient(90deg, #08a8b5, #72dfd8);
+  content: "";
+}
+
+.admin-dashboard-home .admin-stat-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #3985c5, #8bc7ed);
+}
+
+.admin-dashboard-home .admin-stat-card:nth-child(3)::before {
+  background: linear-gradient(90deg, #7a60b4, #c0a3e8);
+}
+
+.admin-dashboard-home .admin-stat-card:nth-child(4)::before {
+  background: linear-gradient(90deg, #d4942b, #f2cd72);
+}
+
+.admin-dashboard-home .admin-stat-card p {
+  color: #607989;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.admin-dashboard-home .admin-stat-card strong {
+  margin-top: 14px;
+  color: #103650;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.1;
+}
+
+.admin-dashboard-home .admin-stat-card span {
+  color: #647d8c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.admin-dashboard-home .admin-stat-card.admin-stat-total {
+  border-color: transparent;
+  background:
+    radial-gradient(circle at 100% 0, rgba(114, 223, 216, 0.22), transparent 42%),
+    linear-gradient(145deg, #103650, #087e8d);
+}
+
+.admin-dashboard-home .admin-stat-card.admin-stat-total::before {
+  background: #93eee2;
+}
+
+.admin-dashboard-home .admin-stat-card.admin-stat-total p,
+.admin-dashboard-home .admin-stat-card.admin-stat-total strong,
+.admin-dashboard-home .admin-stat-card.admin-stat-total span {
+  color: #f4fcfd;
+}
+
+.admin-dashboard-home .admin-stat-card.admin-stat-total span {
+  color: rgba(232, 247, 250, 0.78);
+}
+
+.admin-dashboard-home .admin-panel {
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 22px;
+  background: linear-gradient(155deg, #ffffff, #fbfdfe);
+}
+
+.admin-dashboard-home .admin-percent-block {
+  padding: 18px;
+  border: 1px solid #e8eff2;
+  border-radius: 16px;
+  background: #fbfdfe;
+}
+
+@media (max-width: 640px) {
+  .student-dashboard-home .student-page-heading,
+  .dosen-dashboard-home .dosen-dashboard-intro,
+  .admin-dashboard-home .admin-heading {
+    padding: 25px 22px;
+    border-radius: 21px;
+  }
+
+  .student-dashboard-home .student-summary-card {
+    min-height: 0;
+    padding: 22px;
+  }
+
+  .dosen-dashboard-home .dosen-room-intro {
+    margin-top: 24px;
+    padding: 18px 18px;
+  }
+
+  .admin-dashboard-home .admin-stat-card {
+    min-height: 140px;
+    padding: 19px;
+  }
+
+  .admin-dashboard-home .admin-percent-block {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-dashboard-home .student-summary-card a::after {
+    transition: none;
+  }
+}
