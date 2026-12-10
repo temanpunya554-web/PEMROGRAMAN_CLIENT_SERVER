@@ -7465,3 +7465,225 @@ body.dashboard-menu-open .dashboard-menu-backdrop {
   background: #f5fafb;
   color: #31566c;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+.home-page :is(.nav-button, .home-button, .submit-button, .location-button, .room-action, .community-join-button, .home-secondary-link, .siakad-outline, .chat-fab-btn, .admin-tab, .service-card) {
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.home-page:not(.student-app) :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(17, 184, 190, 0.62);
+  outline-offset: 3px;
+}
+
+.student-app :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--dashboard-accent);
+  outline: 3px solid color-mix(in srgb, var(--dashboard-accent) 70%, white);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-page :is(.nav-button, .home-button, .submit-button, .location-button, .room-action, .community-join-button, .home-secondary-link, .siakad-outline, .chat-fab-btn, .admin-tab):hover:not(:disabled) {
+    filter: saturate(1.08);
+    transform: translateY(-2px);
+  }
+
+  .home-page :is(.nav-button, .home-button, .submit-button, .location-button, .room-action, .community-join-button, .home-secondary-link, .siakad-outline, .chat-fab-btn, .admin-tab):active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile {
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms ease, border-color 220ms ease;
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile:hover {
+    transform: translateY(-6px) scale(1.025);
+    border-color: rgba(8, 168, 181, 0.4);
+    box-shadow: 0 20px 34px rgba(8, 42, 63, 0.18);
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile-student:hover {
+    box-shadow: 0 20px 34px rgba(47, 127, 207, 0.2);
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile-lecturer:hover {
+    box-shadow: 0 20px 34px rgba(42, 148, 97, 0.2);
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile-operator:hover {
+    box-shadow: 0 20px 34px rgba(131, 80, 194, 0.2);
+  }
+
+  .student-dashboard-home .student-summary-card,
+  .admin-dashboard-home .admin-stat-card,
+  .dosen-dashboard-home .room-card {
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms ease, border-color 180ms ease;
+  }
+
+  .student-dashboard-home .student-summary-card:hover,
+  .admin-dashboard-home .admin-stat-card:hover,
+  .dosen-dashboard-home .room-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--dashboard-accent) 38%, #e1eaef);
+    box-shadow: 0 20px 42px rgba(15, 42, 69, 0.13);
+  }
+
+  .student-dashboard-home .student-summary-card:hover::before,
+  .admin-dashboard-home .admin-stat-card:hover::before {
+    filter: brightness(1.16);
+  }
+
+  .student-dashboard-home .student-summary-card a {
+    transition: color 160ms ease, gap 160ms ease;
+  }
+
+  .student-dashboard-home .student-summary-card a:hover {
+    gap: 12px;
+  }
+
+  .student-app-nav a.dashboard-nav-link .dashboard-nav-icon,
+  .student-app-nav a.dashboard-nav-link .dashboard-nav-icon svg {
+    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .student-app-nav a.dashboard-nav-link:hover .dashboard-nav-icon {
+    transform: scale(1.06);
+    box-shadow: 0 5px 14px rgba(15, 42, 69, 0.09);
+  }
+
+  .student-app-nav a.dashboard-nav-link:hover .dashboard-nav-icon svg {
+    transform: rotate(-4deg);
+  }
+
+  .student-app:not(.admin-app) .student-content-panel:focus-within,
+  .admin-dashboard-home .admin-panel:focus-within {
+    border-color: color-mix(in srgb, var(--dashboard-accent) 35%, #e1eaef);
+    box-shadow: 0 16px 38px rgba(15, 42, 69, 0.09);
+  }
+
+  .student-app table tbody tr {
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .student-app table tbody tr:hover {
+    background: color-mix(in srgb, var(--dashboard-accent-soft) 64%, white);
+  }
+
+  .admin-dashboard-home .admin-percent-block {
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .admin-dashboard-home .admin-percent-block:hover {
+    transform: translateY(-2px);
+    border-color: #c9e2e4;
+    box-shadow: 0 10px 24px rgba(15, 42, 69, 0.07);
+  }
+
+  .admin-dashboard-home .admin-percent-fill {
+    transition: filter 180ms ease;
+  }
+
+  .admin-dashboard-home .admin-percent-block:hover .admin-percent-fill {
+    filter: brightness(1.12);
+  }
+}
+
+.dosen-dashboard-home .room-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dosen-dashboard-home .room-badge::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.dosen-dashboard-home .room-badge.is-open::before {
+  box-shadow: 0 0 0 3px rgba(18, 116, 81, 0.12);
+}
+
+.dosen-dashboard-home .room-badge.is-locked::before {
+  box-shadow: 0 0 0 3px rgba(163, 74, 36, 0.12);
+}
+
+.admin-dashboard-home .admin-view-section:not([hidden]) {
+  animation: siabak-dashboard-view-enter 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes siabak-dashboard-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .community-hero.siakad-hero::before {
+    animation: siabak-ambient-orbit 28s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes siabak-ambient-orbit {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+
+  to {
+    transform: translate3d(-18px, -12px, 0) rotate(3deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .home-page:not(.student-app) .attendance-role-profile:hover {
+    transform: translateY(-3px) scale(1.01);
+  }
+
+  .student-dashboard-home .student-summary-card:hover,
+  .admin-dashboard-home .admin-stat-card:hover,
+  .dosen-dashboard-home .room-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .home-page :is(.nav-button, .home-button, .submit-button, .location-button, .room-action, .community-join-button, .home-secondary-link, .siakad-outline, .chat-fab-btn, .admin-tab, .service-card),
+  .home-page:not(.student-app) .attendance-role-profile,
+  .student-dashboard-home .student-summary-card,
+  .admin-dashboard-home .admin-stat-card,
+  .dosen-dashboard-home .room-card,
+  .student-app-nav a.dashboard-nav-link .dashboard-nav-icon,
+  .student-app-nav a.dashboard-nav-link .dashboard-nav-icon svg,
+  .student-dashboard-home .student-summary-card a,
+  .admin-dashboard-home .admin-percent-block,
+  .admin-dashboard-home .admin-percent-fill {
+    transition: none;
+  }
+
+  .community-hero.siakad-hero::before {
+    animation: none;
+  }
+
+  .admin-dashboard-home .admin-view-section:not([hidden]) {
+    animation: none;
+  }
+}

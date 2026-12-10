@@ -32,7 +32,7 @@ $dosenPageIcons = [
     <meta name="theme-color" content="#223a6f" />
     <title><?= dosenEscape($dosenPageTitles[$activeDosenPage] ?? "Dosen") ?> | Absensi Kampus</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../siabak-favicon.png?v=20261125" />
-    <link rel="stylesheet" href="../Visual.css?v=20261210-full-ui-v1" />
+    <link rel="stylesheet" href="../Visual.css?v=20261210-full-ui-v4" />
     <script src="Dashboard_Navigation.js" defer></script>
 </head>
 <body class="home-page student-app dosen-app<?= $activeDosenPage === "rooms" ? " dosen-dashboard-home" : "" ?>">
