@@ -7,7 +7,7 @@ const ATTENDANCE_OPEN_MINUTES_BEFORE = 15;
 $attendanceTestModeSetting = getenv("ATTENDANCE_TEST_MODE");
 define(
     "ATTENDANCE_TEST_MODE",
-    $attendanceTestModeSetting === false || filter_var($attendanceTestModeSetting, FILTER_VALIDATE_BOOLEAN)
+    $attendanceTestModeSetting !== false && filter_var($attendanceTestModeSetting, FILTER_VALIDATE_BOOLEAN)
 );
 
 function roomRespond($statusCode, $success, $message, $extra = [])
