@@ -301,7 +301,7 @@ function renderPercentList($counts)
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard Operator | Absensi Kampus</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../siabak-favicon.png?v=20261125" />
-    <link rel="stylesheet" href="../Visual.css?v=20261210-operator-percentage-v2" />
+    <link rel="stylesheet" href="../Visual.css?v=20261210-full-ui-v1" />
     <script src="Dashboard_Navigation.js" defer></script>
 </head>
 <body class="home-page student-app admin-app admin-dashboard-home">
@@ -341,37 +341,37 @@ function renderPercentList($counts)
         </div>
         <p class="dashboard-sidebar-caption">Navigasi utama</p>
         <a class="dashboard-nav-link" href="#ringkasan">
-            <span class="dashboard-nav-icon" aria-hidden="true">📊</span>
+            <span class="dashboard-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
             <span class="dashboard-nav-label">Ringkasan</span>
             <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
         </a>
         <a class="dashboard-nav-link" href="#persentase">
-            <span class="dashboard-nav-icon" aria-hidden="true">📈</span>
+            <span class="dashboard-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h17"/><path d="M8 16v-5M13 16V7M18 16v-9"/></svg></span>
             <span class="dashboard-nav-label">Persentase</span>
             <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
         </a>
         <a class="dashboard-nav-link" href="#data-akun">
-            <span class="dashboard-nav-icon" aria-hidden="true">👥</span>
+            <span class="dashboard-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.5V20"/></svg></span>
             <span class="dashboard-nav-label">Data Akun</span>
             <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
         </a>
         <a class="dashboard-nav-link" href="#penugasan-dosen">
-            <span class="dashboard-nav-icon" aria-hidden="true">🧑‍🏫</span>
+            <span class="dashboard-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 4V2h8v2M8 10h8M8 14h5"/></svg></span>
             <span class="dashboard-nav-label">Penugasan Dosen</span>
             <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
         </a>
         <a class="dashboard-nav-link" href="#ruangan">
-            <span class="dashboard-nav-icon" aria-hidden="true">🏢</span>
+            <span class="dashboard-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V4l8-2 8 2v17M2 21h20"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M11 21v-3h2v3"/></svg></span>
             <span class="dashboard-nav-label">Ruangan</span>
             <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
         </a>
         <a class="dashboard-nav-link" href="#absensi">
-            <span class="dashboard-nav-icon" aria-hidden="true">✅</span>
+            <span class="dashboard-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>
             <span class="dashboard-nav-label">Absensi</span>
             <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
         </a>
         <a class="dashboard-nav-link" href="#pesan-bantuan">
-            <span class="dashboard-nav-icon" aria-hidden="true">💬</span>
+            <span class="dashboard-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-4.4A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg></span>
             <span class="dashboard-nav-label">Pesan &amp; Bantuan</span>
             <span id="admin-nav-chat-badge" class="nav-chat-badge" hidden>0</span>
             <svg class="dashboard-nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>

@@ -7056,3 +7056,402 @@ body.dashboard-menu-open .dashboard-menu-backdrop {
     font-size: 10px;
   }
 }
+
+.student-app {
+  --dashboard-accent: #08a8b5;
+  --dashboard-accent-dark: #087e8d;
+  --dashboard-accent-soft: #e6f7f5;
+}
+
+.dosen-app {
+  --dashboard-accent: #4677c8;
+  --dashboard-accent-dark: #315da6;
+  --dashboard-accent-soft: #edf3ff;
+}
+
+.admin-app {
+  --dashboard-accent: #d29a35;
+  --dashboard-accent-dark: #805c1e;
+  --dashboard-accent-soft: #fff6e2;
+}
+
+.student-app:not(.admin-app) .student-page-heading:not(.dosen-room-intro) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: clamp(26px, 4vw, 38px);
+  border: 1px solid rgba(204, 239, 241, 0.22);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 87% 14%, rgba(80, 219, 214, 0.18), transparent 30%),
+    linear-gradient(120deg, #0b2842, #104763 62%, #087b83);
+  box-shadow: 0 22px 48px rgba(9, 41, 63, 0.16);
+}
+
+.student-app:not(.admin-app) .student-page-heading:not(.dosen-room-intro)::after {
+  position: absolute;
+  z-index: -1;
+  top: -116px;
+  right: -78px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(199, 250, 246, 0.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(199, 250, 246, 0.035), 0 0 0 58px rgba(199, 250, 246, 0.025);
+  content: "";
+}
+
+.student-app:not(.admin-app) .student-page-heading:not(.dosen-room-intro) > * {
+  position: relative;
+  z-index: 1;
+}
+
+.student-app:not(.admin-app) .student-page-heading:not(.dosen-room-intro) .home-eyebrow {
+  color: #82e5de;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.student-app:not(.admin-app) .student-page-heading:not(.dosen-room-intro) h1 {
+  max-width: 760px;
+  margin: 10px 0;
+  color: #f5fcff;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.12;
+}
+
+.student-app:not(.admin-app) .student-page-heading:not(.dosen-room-intro) > p:last-child {
+  max-width: 680px;
+  color: rgba(232, 247, 250, 0.82);
+  line-height: 1.7;
+}
+
+.student-app:not(.admin-app) .student-content-panel,
+.admin-dashboard-home .admin-panel {
+  min-width: 0;
+  border: 1px solid #e1eaef;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #ffffff, #fbfdfe);
+  box-shadow: 0 12px 32px rgba(15, 42, 69, 0.06);
+}
+
+.student-app:not(.admin-app) .student-panel-heading,
+.admin-dashboard-home .admin-panel-heading {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #edf2f4;
+}
+
+.student-app:not(.admin-app) .student-summary-card {
+  border-color: #e1eaef;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #f8fbfc);
+}
+
+.student-app:not(.admin-app) .student-summary-card strong {
+  color: #103650;
+}
+
+.student-app:not(.admin-app) .student-profile-form label,
+.student-app:not(.admin-app) .student-history-filters label,
+.student-app:not(.admin-app) .verification-controls label {
+  color: #31536a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.student-app:not(.admin-app) .student-profile-form input,
+.student-app:not(.admin-app) .student-profile-form select,
+.student-app:not(.admin-app) .student-history-filters input,
+.student-app:not(.admin-app) .student-history-filters select,
+.student-app:not(.admin-app) .verification-controls select,
+.student-app:not(.admin-app) .attendance-table select {
+  min-height: 46px;
+  border: 1px solid #d4e1e8;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #15384d;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.student-app:not(.admin-app) .student-profile-form input:focus,
+.student-app:not(.admin-app) .student-profile-form select:focus,
+.student-app:not(.admin-app) .student-history-filters input:focus,
+.student-app:not(.admin-app) .student-history-filters select:focus,
+.student-app:not(.admin-app) .verification-controls select:focus,
+.student-app:not(.admin-app) .attendance-table select:focus {
+  border-color: var(--dashboard-accent);
+  outline: 0;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dashboard-accent) 15%, transparent);
+}
+
+.student-app:not(.admin-app) .student-profile-form input[readonly] {
+  background: #f1f5f7;
+  color: #657b89;
+}
+
+.student-app:not(.admin-app) .student-profile-form input[type="checkbox"],
+.student-app:not(.admin-app) .student-profile-form input[type="radio"],
+.student-app:not(.admin-app) .biometric-consent input {
+  accent-color: var(--dashboard-accent-dark);
+}
+
+.student-app:not(.admin-app) .student-profile-photo {
+  padding: 22px 16px;
+  border: 1px solid #e5edf1;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #f5f9fb);
+}
+
+.student-app:not(.admin-app) .student-profile-photo img,
+.student-app:not(.admin-app) .student-profile-photo-placeholder {
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 22px rgba(15, 42, 69, 0.12);
+}
+
+.student-app:not(.admin-app) .biometric-enrollment-card {
+  border-radius: 22px;
+}
+
+.student-app:not(.admin-app) .biometric-enrollment-card h2 {
+  margin: 0 0 12px;
+  color: #15384d;
+  font-size: 21px;
+}
+
+.student-app:not(.admin-app) .face-enrollment-preview,
+.student-app:not(.admin-app) .face-preview {
+  border: 1px solid #274257;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(8, 168, 181, 0.2), transparent 42%),
+    #081b2e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.student-app:not(.admin-app) .verification-controls {
+  border: 1px solid #e4edf1;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #f8fbfc);
+  box-shadow: 0 12px 28px rgba(15, 42, 69, 0.07);
+}
+
+.student-app:not(.admin-app) .attendance-progress-step {
+  border-color: #e0e9ed;
+  border-radius: 14px;
+}
+
+.student-app:not(.admin-app) .attendance-progress-step.is-current {
+  border-color: var(--dashboard-accent);
+  background: var(--dashboard-accent-soft);
+}
+
+.student-app:not(.admin-app) .attendance-progress-step.is-current .attendance-step-number {
+  background: var(--dashboard-accent);
+}
+
+.student-app:not(.admin-app) .attendance-progress-step.is-current .attendance-step-copy strong {
+  color: var(--dashboard-accent-dark);
+}
+
+.student-app:not(.admin-app) .attendance-table {
+  border: 1px solid #e1eaef;
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.student-app:not(.admin-app) .attendance-table th {
+  padding: 13px 15px;
+  background: #f0f7f9;
+  color: #31566c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.student-app:not(.admin-app) .attendance-table td {
+  padding: 13px 15px;
+  border-bottom-color: #edf2f4;
+  color: #365266;
+  line-height: 1.5;
+}
+
+.student-app:not(.admin-app) .attendance-table tbody tr:nth-child(even) {
+  background: #fbfdfe;
+}
+
+.student-app:not(.admin-app) .attendance-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.student-app:not(.admin-app) .admin-empty,
+.student-app:not(.admin-app) .community-data-status,
+.student-app:not(.admin-app) .network-status-banner,
+.student-app:not(.admin-app) .notif-banner-card {
+  border-radius: 14px;
+}
+
+.student-app .student-app-nav a.dashboard-nav-link[aria-current="page"] {
+  background: linear-gradient(110deg, var(--dashboard-accent-soft), #ffffff);
+  color: var(--dashboard-accent-dark);
+  box-shadow: inset 3px 0 var(--dashboard-accent);
+}
+
+.student-app .dashboard-nav-link[aria-current="page"] .dashboard-nav-icon {
+  color: var(--dashboard-accent-dark);
+}
+
+.dashboard-nav-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+.student-app-header .student-account-actions .session-user {
+  padding: 9px 13px;
+  border: 1px solid rgba(222, 243, 250, 0.17);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.075);
+  font-size: 13px;
+}
+
+.student-app-header .student-account-actions .nav-button {
+  min-height: 42px;
+  padding: 0 17px;
+  border-radius: 999px;
+}
+
+.admin-dashboard-home .admin-view-section:not([hidden]) > .admin-panel {
+  margin-top: 16px;
+}
+
+.admin-dashboard-home .admin-view-section > .admin-panel {
+  border-radius: 22px;
+}
+
+.admin-dashboard-home .admin-toolbar {
+  padding: 14px;
+  border: 1px solid #e5edf1;
+  border-radius: 16px;
+  background: #f8fbfc;
+}
+
+.admin-dashboard-home .admin-search,
+.admin-dashboard-home .student-profile-form input,
+.admin-dashboard-home .student-profile-form select,
+.admin-dashboard-home .admin-chat-form input {
+  min-height: 44px;
+  border-color: #d4e1e8;
+  border-radius: 12px;
+}
+
+.admin-dashboard-home .admin-assignment-option {
+  border-color: #e1eaef;
+  border-radius: 14px;
+  background: #fbfdfe;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.admin-dashboard-home .admin-assignment-option:has(input:checked) {
+  border-color: #74c8c8;
+  background: #f0fbf9;
+}
+
+.admin-dashboard-home .admin-ranking-list li {
+  border-radius: 12px;
+}
+
+.home-page:not(.student-app) .feature-card:focus-within,
+.home-page:not(.student-app) .community-card:focus-within {
+  outline: 3px solid rgba(8, 168, 181, 0.35);
+  outline-offset: 3px;
+}
+
+.home-page:not(.student-app) .attendance-role-profile {
+  box-shadow: 0 10px 26px rgba(14, 56, 83, 0.1);
+}
+
+@media (max-width: 760px) {
+  .student-app:not(.admin-app) .student-page-heading:not(.dosen-room-intro) {
+    padding: 25px 22px;
+    border-radius: 21px;
+  }
+
+  .student-app:not(.admin-app) .student-panel-heading,
+  .admin-dashboard-home .admin-panel-heading {
+    align-items: flex-start;
+  }
+
+  .student-app-header .student-account-actions .session-user {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+}
+
+@media (max-width: 520px) {
+  .student-app:not(.admin-app) .student-profile-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .student-app:not(.admin-app) .student-profile-photo {
+    display: grid;
+    justify-items: center;
+  }
+
+  .student-app:not(.admin-app) .student-profile-readonly {
+    grid-template-columns: 1fr;
+  }
+
+  .student-app:not(.admin-app) .student-history-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .student-app:not(.admin-app) .student-history-filters .home-button,
+  .student-app:not(.admin-app) .student-history-filters .student-clear-filter {
+    width: 100%;
+    text-align: center;
+  }
+
+  .student-app:not(.admin-app) .student-profile-form .home-button,
+  .student-app:not(.admin-app) .biometric-actions .home-button,
+  .student-app:not(.admin-app) .biometric-actions .room-action {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .admin-dashboard-home .admin-percent-layout {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .admin-dashboard-home .admin-percent-donut {
+    width: 72px;
+  }
+
+  .admin-dashboard-home .admin-percent-donut::before {
+    inset: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-app .attendance-progress-step,
+  .student-app .student-profile-form input,
+  .student-app .student-profile-form select,
+  .student-app .student-history-filters input,
+  .student-app .student-history-filters select,
+  .admin-dashboard-home .admin-assignment-option {
+    transition: none;
+  }
+}
