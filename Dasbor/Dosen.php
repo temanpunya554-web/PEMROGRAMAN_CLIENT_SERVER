@@ -34,7 +34,7 @@ require __DIR__ . "/Dosen_Header.php";
     <?php else: ?>
         <div class="attendance-table-wrap"><table class="attendance-table"><thead><tr><th>Mata kuliah</th><th>Mahasiswa tercatat</th><th>Total catatan</th><th>Persentase hadir</th></tr></thead><tbody>
         <?php foreach ($courseOverview as $course): $total = (int)$course["TotalCatatan"]; $present = (int)$course["TotalHadir"]; $percent = $total ? round($present / $total * 100, 1) : 0; ?>
-            <tr><td><?= dosenEscape($course["CourseName"]) ?></td><td><?= (int)$course["TotalMahasiswa"] ?></td><td><?= $total ?></td><td><strong><?= number_format($percent, 1) ?>%</strong><?php if ($total > 0 && $percent < 75): ?><div class="form-help" style="color:#b45309;font-weight:700">⚠ Di bawah 75%</div><?php endif; ?></td></tr>
+            <tr><td><?= dosenEscape($course["CourseName"]) ?></td><td><?= (int) $course["TotalMahasiswa"] ?></td><td><?= $total ?></td><td><strong><?= number_format($percent, 1) ?>%</strong><div class="attendance-progress-track" role="img" aria-label="Persentase hadir <?= number_format($percent, 1) ?>%; batas minimum 75%"><div class="attendance-progress-fill" style="width:<?= $percent ?>%"></div></div><?php if ($total > 0 && $percent < 75): ?><div class="form-help" style="color:#b45309;font-weight:700">⚠ Di bawah 75%</div><?php endif; ?></td></tr>
         <?php endforeach; ?>
         </tbody></table></div>
     <?php endif; ?>

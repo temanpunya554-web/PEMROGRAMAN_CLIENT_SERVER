@@ -112,7 +112,7 @@ require __DIR__ . "/Student_Header.php";
                     <tr>
                         <td><?= studentEscape($course["CourseName"]) ?></td>
                         <td><?= $total ?></td><td><?= $present ?></td><td><?= (int) $course["TotalTidakHadir"] ?></td>
-                        <td><strong><?= number_format($percentage, 1) ?>%</strong><?php if ($total > 0 && $percentage < 75): ?><div class="form-help" style="color:#b45309;font-weight:700">⚠ Kehadiran di bawah batas minimum 75%</div><?php elseif ($total > 0): ?><div class="form-help" style="color:#0e6251">Memenuhi batas minimum 75%</div><?php endif; ?><div style="height:8px;background:#e2e8f0;border-radius:8px;overflow:hidden;min-width:100px;margin-top:6px"><div style="height:8px;width:<?= $percentage ?>%;background:#0e6251;border-radius:8px"></div></div></td>
+                        <td><strong><?= number_format($percentage, 1) ?>%</strong><?php if ($total > 0 && $percentage < 75): ?><div class="form-help" style="color:#b45309;font-weight:700">⚠ Kehadiran di bawah batas minimum 75%</div><?php elseif ($total > 0): ?><div class="form-help" style="color:#0e6251">Memenuhi batas minimum 75%</div><?php endif; ?><div class="attendance-progress-track" role="img" aria-label="Kehadiran <?= number_format($percentage, 1) ?>%; batas minimum 75%"><div class="attendance-progress-fill" style="width:<?= $percentage ?>%"></div></div></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
