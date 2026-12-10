@@ -238,6 +238,21 @@ function percentBarClass($label)
     return $classes[$label] ?? "";
 }
 
+function percentChartColor($label, $index)
+{
+    $classColors = [
+        "is-male" => "#dc3545",
+        "is-female" => "#2874de",
+        "is-other" => "#e879c9",
+        "is-empty" => "#a7b2c8",
+        "is-good" => "#1f9d63",
+        "is-warn" => "#e0912f",
+    ];
+    $palette = ["#08a8b5", "#448bd3", "#8b72c2", "#e2a53c", "#d86a86", "#37a884", "#6d91b3"];
+    $class = percentBarClass($label);
+    return $classColors[$class] ?? $palette[$index % count($palette)];
+}
+
 function renderPercentList($counts)
 {
     $total = array_sum($counts);
@@ -245,17 +260,38 @@ function renderPercentList($counts)
         echo '<p class="admin-empty">Belum ada data.</p>';
         return;
     }
-    echo '<ul class="admin-percent-list">';
+
+    $segments = [];
+    $offset = 0;
+    $index = 0;
     foreach ($counts as $label => $count) {
         $percent = ($count / $total) * 100;
-        echo '<li class="admin-percent-row">';
+        $nextOffset = $offset + ($percent * 3.6);
+        $color = percentChartColor($label, $index);
+        $segments[] = $color . " " . number_format($offset, 2, ".", "") . "deg " . number_format($nextOffset, 2, ".", "") . "deg";
+        $offset = $nextOffset;
+        $index++;
+    }
+
+    echo '<div class="admin-percent-layout">';
+    echo '<div class="admin-percent-visual" aria-hidden="true">';
+    echo '<div class="admin-percent-donut" style="background: conic-gradient(' . escapeHtml(implode(", ", $segments)) . ')">';
+    echo '<div class="admin-percent-donut-hole"><strong>' . escapeHtml(number_format($total, 0, ",", ".")) . '</strong><span>DATA</span></div>';
+    echo '</div><span class="admin-percent-caption">TOTAL DATA</span></div>';
+    echo '<ul class="admin-percent-list">';
+    $index = 0;
+    foreach ($counts as $label => $count) {
+        $percent = ($count / $total) * 100;
+        $color = percentChartColor($label, $index);
+        echo '<li class="admin-percent-row" style="--admin-percent-color: ' . escapeHtml($color) . '">';
         echo '<div class="admin-percent-head"><span>' . escapeHtml($label) . '</span>';
         echo '<strong>' . escapeHtml($count) . ' &middot; ' . escapeHtml(formatPercent($count, $total)) . '</strong></div>';
         echo '<div class="admin-percent-track" role="img" aria-label="' . escapeHtml($label . ": " . formatPercent($count, $total)) . '">';
         echo '<div class="admin-percent-fill ' . escapeHtml(percentBarClass($label)) . '" style="width: ' . round($percent, 1) . '%"></div>';
         echo '</div></li>';
+        $index++;
     }
-    echo '</ul>';
+    echo '</ul></div>';
 }
 ?>
 <!DOCTYPE html>
@@ -265,7 +301,7 @@ function renderPercentList($counts)
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard Operator | Absensi Kampus</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../siabak-favicon.png?v=20261125" />
-    <link rel="stylesheet" href="../Visual.css?v=20261210-dashboard-redesign-v1" />
+    <link rel="stylesheet" href="../Visual.css?v=20261210-operator-percentage-v2" />
     <script src="Dashboard_Navigation.js" defer></script>
 </head>
 <body class="home-page student-app admin-app admin-dashboard-home">
