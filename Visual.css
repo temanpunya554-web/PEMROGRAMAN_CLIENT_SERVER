@@ -7455,3 +7455,13 @@ body.dashboard-menu-open .dashboard-menu-backdrop {
     transition: none;
   }
 }
+
+.student-app .face-enrollment-quality {
+  min-height: 1.5em;
+  margin: -6px 0 16px;
+  padding: 11px 14px;
+  border: 1px solid #dfeaf0;
+  border-radius: 12px;
+  background: #f5fafb;
+  color: #31566c;
+}

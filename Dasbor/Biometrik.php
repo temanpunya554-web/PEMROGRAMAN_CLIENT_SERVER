@@ -44,6 +44,9 @@ require __DIR__ . "/Student_Header.php";
             <img id="face-enrollment-photo-preview" alt="Pratinjau foto pendaftaran wajah" hidden />
             <span id="face-enrollment-camera-hint">Kamera belum diaktifkan</span>
         </div>
+        <p id="face-enrollment-quality" class="form-help face-enrollment-quality" role="status" aria-live="polite">
+            Aktifkan kamera untuk memeriksa posisi dan kejelasan wajah.
+        </p>
         <p>Pastikan wajah terlihat jelas, pencahayaan cukup, dan hanya satu orang berada di dalam bingkai.</p>
         <div class="home-actions biometric-actions">
             <button type="button" class="home-button" id="start-face-enrollment">Aktifkan kamera</button>
@@ -191,6 +194,7 @@ require __DIR__ . "/Student_Header.php";
     const enrollmentPhotoPreview = document.getElementById("face-enrollment-photo-preview");
     const enrollmentCameraHint = document.getElementById("face-enrollment-camera-hint");
     const enrollmentStatus = document.getElementById("face-enrollment-message");
+    const enrollmentQuality = document.getElementById("face-enrollment-quality");
     const enrollmentConsent = document.getElementById("face-enrollment-consent");
     const startEnrollmentButton = document.getElementById("start-face-enrollment");
     const stopEnrollmentButton = document.getElementById("stop-face-enrollment");
@@ -199,8 +203,50 @@ require __DIR__ . "/Student_Header.php";
     let enrollmentStream = null;
     let enrollmentPhotoBlob = null;
     let enrollmentPhotoUrl = null;
+    let enrollmentDetectionActive = false;
+    let enrollmentDetectionTimer = 0;
+    let enrollmentSession = 0;
+
+    async function updateEnrollmentFaceQuality() {
+        if (!enrollmentDetectionActive) return;
+        try {
+            if (enrollmentVideo.readyState < 2) {
+                enrollmentQuality.textContent = "Menunggu gambar kamera...";
+            } else {
+                const detections = await faceapi.detectAllFaces(
+                    enrollmentVideo,
+                    new faceapi.SsdMobilenetv1Options({ minConfidence: 0.6 })
+                );
+                if (!enrollmentDetectionActive) return;
+                if (detections.length === 0) {
+                    captureEnrollmentButton.disabled = true;
+                    enrollmentQuality.textContent = "Wajah belum terdeteksi. Hadapkan wajah ke kamera dan pastikan pencahayaan cukup.";
+                } else if (detections.length > 1) {
+                    captureEnrollmentButton.disabled = true;
+                    enrollmentQuality.textContent = "Terdeteksi lebih dari satu wajah. Pastikan hanya wajah Anda yang terlihat.";
+                } else {
+                    captureEnrollmentButton.disabled = false;
+                    enrollmentQuality.textContent = "Wajah terdeteksi. Hadapkan wajah lurus, jaga jarak yang nyaman, lalu ambil foto.";
+                }
+            }
+        } catch (error) {
+            enrollmentDetectionActive = false;
+            stopEnrollmentCamera();
+            enrollmentStatus.textContent = error.message || "Analisis wajah gagal. Coba aktifkan kamera kembali.";
+            return;
+        }
+        if (enrollmentDetectionActive) {
+            enrollmentDetectionTimer = window.setTimeout(updateEnrollmentFaceQuality, 500);
+        }
+    }
 
     function stopEnrollmentCamera() {
+        enrollmentSession++;
+        enrollmentDetectionActive = false;
+        if (enrollmentDetectionTimer) {
+            window.clearTimeout(enrollmentDetectionTimer);
+            enrollmentDetectionTimer = 0;
+        }
         if (enrollmentStream) {
             enrollmentStream.getTracks().forEach((track) => track.stop());
             enrollmentStream = null;
@@ -213,6 +259,7 @@ require __DIR__ . "/Student_Header.php";
         if (!enrollmentPhotoBlob) {
             enrollmentCameraHint.textContent = "Kamera dimatikan";
             enrollmentCameraHint.hidden = false;
+            enrollmentQuality.textContent = "Aktifkan kamera untuk memeriksa posisi dan kejelasan wajah.";
         }
     }
 
@@ -222,21 +269,42 @@ require __DIR__ . "/Student_Header.php";
             enrollmentStatus.textContent = "Kamera memerlukan browser yang mendukung HTTPS atau localhost.";
             return;
         }
+        const session = ++enrollmentSession;
         startEnrollmentButton.disabled = true;
         try {
-            enrollmentStream = await navigator.mediaDevices.getUserMedia({
-                video: { facingMode: "user" },
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: { ideal: "user" },
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 }
+                },
                 audio: false
             });
+            if (session !== enrollmentSession) {
+                stream.getTracks().forEach((track) => track.stop());
+                return;
+            }
+            enrollmentStream = stream;
             enrollmentVideo.srcObject = enrollmentStream;
             enrollmentVideo.hidden = false;
             enrollmentPhotoPreview.hidden = true;
             enrollmentCameraHint.hidden = true;
+            enrollmentStatus.textContent = "";
+            enrollmentQuality.textContent = "Menyiapkan analisis wajah...";
             stopEnrollmentButton.hidden = false;
-            captureEnrollmentButton.disabled = false;
+            if (enrollmentVideo.readyState < 1) {
+                await new Promise((resolve) => enrollmentVideo.addEventListener("loadedmetadata", resolve, { once: true }));
+            }
+            await enrollmentVideo.play();
+            if (session !== enrollmentSession) return;
+            await loadFaceModels();
+            if (session !== enrollmentSession) return;
+            enrollmentDetectionActive = true;
+            await updateEnrollmentFaceQuality();
         } catch (error) {
-            startEnrollmentButton.disabled = false;
-            enrollmentStatus.textContent = "Kamera tidak dapat diaktifkan. Periksa izin kamera browser.";
+            if (session !== enrollmentSession) return;
+            stopEnrollmentCamera();
+            enrollmentStatus.textContent = error.message || "Kamera atau analisis wajah tidak dapat diaktifkan. Periksa izin kamera dan koneksi internet.";
         }
     });
 
@@ -248,8 +316,9 @@ require __DIR__ . "/Student_Header.php";
             return;
         }
         const canvas = document.createElement("canvas");
-        canvas.width = enrollmentVideo.videoWidth;
-        canvas.height = enrollmentVideo.videoHeight;
+        const scale = Math.min(1, 2000 / Math.max(enrollmentVideo.videoWidth, enrollmentVideo.videoHeight));
+        canvas.width = Math.round(enrollmentVideo.videoWidth * scale);
+        canvas.height = Math.round(enrollmentVideo.videoHeight * scale);
         const context = canvas.getContext("2d");
         if (!context) {
             enrollmentStatus.textContent = "Foto tidak dapat diproses oleh browser ini.";
@@ -262,6 +331,7 @@ require __DIR__ . "/Student_Header.php";
                 return;
             }
             enrollmentPhotoBlob = blob;
+            enrollmentQuality.textContent = "Foto siap. Periksa pratinjau dan pastikan wajah terlihat jelas.";
             if (enrollmentPhotoUrl) URL.revokeObjectURL(enrollmentPhotoUrl);
             enrollmentPhotoUrl = URL.createObjectURL(blob);
             enrollmentPhotoPreview.src = enrollmentPhotoUrl;
@@ -314,6 +384,7 @@ require __DIR__ . "/Student_Header.php";
                 "Foto dan ciri wajah berhasil didaftarkan untuk pencocokan saat absensi.";
             document.getElementById("delete-face-enrollment").hidden = false;
             enrollmentStatus.textContent = result.message;
+            enrollmentQuality.textContent = "Pendaftaran wajah berhasil disimpan.";
             enrollmentPhotoBlob = null;
         } catch (error) {
             enrollmentStatus.textContent = error.message || "Wajah tidak dapat dianalisis atau disimpan.";

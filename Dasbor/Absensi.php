@@ -200,6 +200,38 @@ require __DIR__ . "/Student_Header.php";
         return (distance(eye[1], eye[5]) + distance(eye[2], eye[4])) / (2 * horizontal);
     }
 
+    function getNormalizedNoseOffset(detection) {
+        const nose = detection.landmarks.getNose();
+        const leftEye = detection.landmarks.getLeftEye();
+        const rightEye = detection.landmarks.getRightEye();
+        const noseX = nose.reduce((sum, point) => sum + point.x, 0) / nose.length;
+        const eyesX = (
+            leftEye.reduce((sum, point) => sum + point.x, 0) / leftEye.length +
+            rightEye.reduce((sum, point) => sum + point.x, 0) / rightEye.length
+        ) / 2;
+        return (noseX - eyesX) / Math.max(detection.detection.box.width, 1);
+    }
+
+    async function captureFrontalFaceDetection() {
+        const deadline = Date.now() + 10000;
+        let stableFrames = 0;
+        while (Date.now() < deadline) {
+            const detection = await faceapi
+                .detectSingleFace(faceVideo, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.6 }))
+                .withFaceLandmarks()
+                .withFaceDescriptor();
+            if (detection && Math.abs(getNormalizedNoseOffset(detection)) <= 0.06) {
+                drawFaceLandmarks(detection.landmarks);
+                stableFrames++;
+                if (stableFrames >= 3) return detection;
+            } else {
+                stableFrames = 0;
+            }
+            await new Promise(resolve => setTimeout(resolve, 200));
+        }
+        throw new Error("Tantangan berhasil. Hadapkan wajah lurus ke kamera dan diam sebentar untuk pencocokan.");
+    }
+
     function clearFaceLandmarks() {
         if (faceLandmarksContext) {
             faceLandmarksContext.clearRect(0, 0, faceLandmarksCanvas.width, faceLandmarksCanvas.height);
@@ -812,21 +844,23 @@ require __DIR__ . "/Student_Header.php";
             let openEyeBaseline = null;
             let eyesClosed = false;
             let livenessPassed = false;
-            let finalDetection = null;
+            let missedDetections = 0;
             const challengeDeadline = Date.now() + 12000;
             while (Date.now() < challengeDeadline && !livenessPassed) {
                 await new Promise(resolve => setTimeout(resolve, 180));
                 const detection = await faceapi.detectSingleFace(faceVideo, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.6 })).withFaceLandmarks().withFaceDescriptor();
-                if (!detection) throw new Error("Wajah tidak terdeteksi. Pastikan wajah terlihat jelas dan pencahayaan cukup.");
+                if (!detection) {
+                    missedDetections++;
+                    if (missedDetections >= 3) {
+                        throw new Error("Wajah tidak terdeteksi. Hadapkan wajah ke kamera dan pastikan pencahayaan cukup.");
+                    }
+                    continue;
+                }
+                missedDetections = 0;
                 drawFaceLandmarks(detection.landmarks);
-                const box = detection.detection.box;
-                const nose = detection.landmarks.getNose();
                 const leftEye = detection.landmarks.getLeftEye();
                 const rightEye = detection.landmarks.getRightEye();
-                const noseX = nose.reduce((sum, point) => sum + point.x, 0) / nose.length;
-                const eyesX = (leftEye.reduce((sum, point) => sum + point.x, 0) / leftEye.length + rightEye.reduce((sum, point) => sum + point.x, 0) / rightEye.length) / 2;
-                offsets.push((noseX - eyesX) / Math.max(box.width, 1));
-                finalDetection = detection;
+                offsets.push(getNormalizedNoseOffset(detection));
 
                 if (challenge === "turn") {
                     livenessPassed = Math.max(...offsets) - Math.min(...offsets) >= 0.035;
@@ -849,9 +883,12 @@ require __DIR__ . "/Student_Header.php";
                     ? "Kedipan belum terdeteksi. Coba lagi dengan pencahayaan yang cukup dan buka mata setelah berkedip."
                     : "Gerakan kepala belum terdeteksi. Coba lagi dengan menoleh perlahan ke kiri lalu ke kanan.");
             }
+            verificationStatus.textContent = "Tantangan berhasil. Hadapkan wajah lurus ke kamera dan diam sebentar untuk pencocokan.";
+            cameraStatus.textContent = "Mengambil ciri wajah dari posisi depan...";
+            const matchDetection = await captureFrontalFaceDetection();
             const form = new FormData();
             form.set("csrf_token", roomCsrfToken);
-            form.set("descriptor", JSON.stringify(Array.from(finalDetection.descriptor)));
+            form.set("descriptor", JSON.stringify(Array.from(matchDetection.descriptor)));
             const verifyResponse = await fetch("../Koneksi/Face_Verify.php", { method: "POST", body: form, headers: { Accept: "application/json" } });
             const verifyResult = await verifyResponse.json();
             if (!verifyResponse.ok || !verifyResult.success) throw new Error(verifyResult.message || "Wajah tidak cocok.");
