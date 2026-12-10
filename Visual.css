@@ -8024,7 +8024,7 @@ body.student-app:not(.admin-app):not(.dosen-app) .student-page-heading:not(.dose
   background-repeat: no-repeat;
 }
 
-body.dosen-app .student-page-heading:not(.dosen-room-intro) {
+body.student-app.dosen-app .student-page-heading.dosen-dashboard-intro {
   background-image:
     linear-gradient(90deg, #10243f 0%, rgba(16, 36, 63, 0.97) 42%, rgba(16, 36, 63, 0.78) 70%, rgba(16, 36, 63, 0.48) 100%),
     linear-gradient(0deg, rgba(16, 36, 63, 0.94), rgba(16, 36, 63, 0) 68%),
@@ -8074,7 +8074,7 @@ body.dosen-dashboard-home .dosen-room-intro {
   }
 
   body.student-app:not(.admin-app):not(.dosen-app) .student-page-heading:not(.dosen-room-intro),
-  body.dosen-app .student-page-heading:not(.dosen-room-intro),
+  body.student-app.dosen-app .student-page-heading.dosen-dashboard-intro,
   body.admin-app .admin-heading {
     background-position: center, center, right -54px top, center;
     background-size: cover, cover, auto 130%, cover;
@@ -8083,6 +8083,11 @@ body.dosen-dashboard-home .dosen-room-intro {
   body.dosen-dashboard-home .dosen-room-intro {
     background-position: center, center, right -45px top;
     background-size: cover, cover, auto 190%;
+  }
+
+  body.student-app.dosen-app .student-page-heading.dosen-dashboard-intro {
+    background-position: center, center, right -54px top, center;
+    background-size: cover, cover, auto 130%, cover;
   }
 }
 
