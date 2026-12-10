@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SIABAK - Sistem Absensi Akademik</title>
     <link rel="icon" type="image/png" sizes="256x256" href="siabak-favicon.png?v=20261125" />
-    <link rel="stylesheet" href="Visual.css?v=20261210-campus-roles" />
+    <link rel="stylesheet" href="Visual.css?v=20261210-role-gallery-v2" />
   </head>
 
   <body class="home-page">
@@ -48,38 +48,45 @@
               <span><i aria-hidden="true">02</i> Verifikasi biometrik</span>
             </div>
           </div>
-          <aside class="attendance-visual" aria-label="Ringkasan alur absensi SIABAK">
+          <aside class="attendance-visual" aria-label="Ilustrasi tiga peran pengguna SIABAK">
             <div class="attendance-visual-heading">
               <div>
-                <p>SIABAK ATTENDANCE</p>
-                <h2>Satu alur, tiga lapis verifikasi</h2>
+                <p>SIABAK CAMPUS</p>
+                <h2>Satu portal untuk tiga peran kampus</h2>
               </div>
               <span class="visual-shield" aria-hidden="true">✓</span>
             </div>
-            <div class="attendance-role-strip" role="group" aria-label="Peran pengguna SIABAK">
-              <p>UNTUK SELURUH CIVITAS AKADEMIKA</p>
-              <div class="attendance-role-list">
-                <span class="attendance-role-chip">
-                  <span class="attendance-role-avatar"><img src="login_mahasiswa.png" alt="" aria-hidden="true" /></span>
-                  <strong>Mahasiswa</strong>
-                </span>
-                <span class="attendance-role-chip">
-                  <span class="attendance-role-avatar"><img src="login_dosen.png" alt="" aria-hidden="true" /></span>
-                  <strong>Dosen</strong>
-                </span>
-                <span class="attendance-role-chip">
-                  <span class="attendance-role-avatar"><img src="login_operator.png" alt="" aria-hidden="true" /></span>
-                  <strong>Operator</strong>
-                </span>
-              </div>
-            </div>
-            <div class="attendance-orbit" aria-hidden="true">
-              <span class="orbit orbit-one"></span>
-              <span class="orbit orbit-two"></span>
-              <span class="orbit-center">S</span>
-              <span class="orbit-node orbit-node-top">GPS</span>
-              <span class="orbit-node orbit-node-right">BIO</span>
-              <span class="orbit-node orbit-node-bottom">HADIR</span>
+            <div class="attendance-role-gallery" role="group" aria-label="Mahasiswa, dosen, dan operator">
+              <article class="attendance-role-profile attendance-role-profile-student">
+                <figure class="attendance-role-profile-art">
+                  <img src="login_mahasiswa.png" alt="" aria-hidden="true" />
+                </figure>
+                <div class="attendance-role-profile-copy">
+                  <span aria-hidden="true">01</span>
+                  <h3>Mahasiswa</h3>
+                  <p>Absensi &amp; profil</p>
+                </div>
+              </article>
+              <article class="attendance-role-profile attendance-role-profile-lecturer">
+                <figure class="attendance-role-profile-art">
+                  <img src="login_dosen.png" alt="" aria-hidden="true" />
+                </figure>
+                <div class="attendance-role-profile-copy">
+                  <span aria-hidden="true">02</span>
+                  <h3>Dosen</h3>
+                  <p>Jadwal &amp; kelas</p>
+                </div>
+              </article>
+              <article class="attendance-role-profile attendance-role-profile-operator">
+                <figure class="attendance-role-profile-art">
+                  <img src="login_operator.png" alt="" aria-hidden="true" />
+                </figure>
+                <div class="attendance-role-profile-copy">
+                  <span aria-hidden="true">03</span>
+                  <h3>Operator</h3>
+                  <p>Data akademik</p>
+                </div>
+              </article>
             </div>
             <div class="attendance-visual-caption">
               <span class="caption-line" aria-hidden="true"></span>
