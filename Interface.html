@@ -37,7 +37,7 @@
         <div class="home-container community-hero-inner">
           <div class="community-hero-copy">
             <p class="home-eyebrow">SISTEM INFORMASI AKADEMIK</p>
-            <h1>Sistem Absensi Kampus Universitas</h1>
+            <h1>Sistem Absensi Kampus <span>Universitas</span></h1>
             <p>Platform absensi akademik untuk mahasiswa, dosen, dan operator yang mendukung sidik jari serta pengenalan wajah.</p>
             <div class="home-actions">
               <button type="button" class="community-join-button siakad-primary" id="community-join-button">Masuk ke Layanan</button>
@@ -45,8 +45,25 @@
             </div>
           </div>
           <aside class="community-hero-note">
-            <span class="community-note-mark" aria-hidden="true">A</span>
-            <p>Mahasiswa melakukan verifikasi, dosen mengatur akses ruangan, dan operator memantau data absensi.</p>
+            <div class="home-campus-heading">
+              <p>UNTUK SELURUH CIVITAS AKADEMIKA</p>
+              <h2>Satu portal, tiga peran kampus.</h2>
+            </div>
+            <div class="home-role-grid">
+              <article class="home-role-card home-role-student">
+                <figure class="home-role-portrait"><img src="login_mahasiswa.png" alt="" aria-hidden="true" /></figure>
+                <div class="home-role-copy"><h3>Mahasiswa</h3><p>Absensi &amp; profil</p></div>
+              </article>
+              <article class="home-role-card home-role-lecturer">
+                <figure class="home-role-portrait"><img src="login_dosen.png" alt="" aria-hidden="true" /></figure>
+                <div class="home-role-copy"><h3>Dosen</h3><p>Jadwal &amp; kelas</p></div>
+              </article>
+              <article class="home-role-card home-role-operator">
+                <figure class="home-role-portrait"><img src="login_operator.png" alt="" aria-hidden="true" /></figure>
+                <div class="home-role-copy"><h3>Operator</h3><p>Data akademik</p></div>
+              </article>
+            </div>
+            <p class="home-campus-note">Absensi, akses ruangan, dan administrasi akademik—terhubung dalam satu sistem.</p>
           </aside>
         </div>
       </section>
@@ -61,6 +78,46 @@
             <p>Mahasiswa melakukan fingerprint dan pengenalan wajah, dosen mengatur status ruangan, dan operator memantau data akademik.</p>
           </div>
         </div>
+        <div class="home-container home-feature-grid">
+          <article class="home-feature-card">
+            <span class="home-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3.5a8.5 8.5 0 0 0-8.5 8.5c0 2.8.8 5.2 2 7" />
+                <path d="M12 7a5 5 0 0 0-5 5c0 3.6-.7 5.5-1.6 7" />
+                <path d="M12 10.5a1.5 1.5 0 0 0-1.5 1.5c0 4.1-.4 6.1-1.1 8" />
+                <path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5c0 3.2-.8 5.8-2 8" />
+                <path d="M12 7a5 5 0 0 1 5 5c0 2.5.4 4.3 1.1 6" />
+              </svg>
+            </span>
+            <p class="home-feature-label">KEHADIRAN</p>
+            <h3>Verifikasi biometrik</h3>
+            <p class="home-feature-description">Sidik jari dan pengenalan wajah membantu proses absensi mahasiswa.</p>
+          </article>
+          <article class="home-feature-card">
+            <span class="home-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 20V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15" />
+                <path d="M2 20h20M8 8h.01M12 8h.01M8 12h.01M12 12h.01M8 16h.01M12 16h.01" />
+                <path d="M16 12h4v8h-4" />
+              </svg>
+            </span>
+            <p class="home-feature-label">AKSES KAMPUS</p>
+            <h3>Kontrol akses ruangan</h3>
+            <p class="home-feature-description">Dosen mengatur status ruangan, mahasiswa memilih ruang yang tersedia.</p>
+          </article>
+          <article class="home-feature-card">
+            <span class="home-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 19V5M4 19h16" />
+                <path d="M8 15v-3m4 3V7m4 8v-5" />
+                <path d="m7 9 4-3 4 2 4-4" />
+              </svg>
+            </span>
+            <p class="home-feature-label">OPERASIONAL</p>
+            <h3>Pemantauan akademik</h3>
+            <p class="home-feature-description">Operator mengelola data mahasiswa, dosen, dan jadwal dari satu sistem.</p>
+          </article>
+        </div>
       </section>
 
       <section class="community-content-section" id="ruangan">
@@ -70,12 +127,24 @@
               <p class="home-eyebrow">ALUR ABSENSI</p>
               <h2>Tiga tahap verifikasi</h2>
             </div>
-            <span class="community-section-number">01</span>
+            <span class="community-section-number">3 LANGKAH</span>
           </div>
           <div class="community-card-grid">
-            <article class="community-card"><h3>1. Pilih ruangan</h3><p>Mahasiswa memilih ruangan yang sedang terbuka.</p></article>
-            <article class="community-card"><h3>2. Verifikasi biometrik</h3><p>Mahasiswa menyelesaikan sidik jari dan pengenalan wajah.</p></article>
-            <article class="community-card"><h3>3. Catat kehadiran</h3><p>Jika ruangan terbuka, kehadiran dicatat ke sistem.</p></article>
+            <article class="community-card">
+              <span class="home-workflow-number">01</span>
+              <h3>Pilih ruangan</h3>
+              <p>Mahasiswa memilih ruangan yang sedang terbuka.</p>
+            </article>
+            <article class="community-card">
+              <span class="home-workflow-number">02</span>
+              <h3>Verifikasi biometrik</h3>
+              <p>Mahasiswa menyelesaikan sidik jari dan pengenalan wajah.</p>
+            </article>
+            <article class="community-card">
+              <span class="home-workflow-number">03</span>
+              <h3>Catat kehadiran</h3>
+              <p>Jika ruangan terbuka, kehadiran dicatat ke sistem.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -87,19 +156,19 @@
         <h2 id="service-title">Masuk Sebagai Mahasiswa, Dosen, atau Operator?</h2>
         <div class="service-card-grid">
           <button class="service-card" type="button" data-role="mahasiswa">
-            <span class="service-avatar" aria-hidden="true">M</span>
+            <span class="service-avatar" aria-hidden="true"><img src="login_mahasiswa.png" alt="" /></span>
             <strong>Mahasiswa</strong>
             <span>Akses absensi, sidik jari, wajah, dan ruangan akademik.</span>
             <b>Masuk</b>
           </button>
           <button class="service-card" type="button" data-role="dosen">
-            <span class="service-avatar" aria-hidden="true">D</span>
+            <span class="service-avatar" aria-hidden="true"><img src="login_dosen.png" alt="" /></span>
             <strong>Dosen</strong>
             <span>Kelola aktivitas akademik dan status akses ruangan.</span>
             <b>Masuk</b>
           </button>
           <button class="service-card" type="button" data-role="admin">
-            <span class="service-avatar" aria-hidden="true">O</span>
+            <span class="service-avatar" aria-hidden="true"><img src="login_operator.png" alt="" /></span>
             <strong>Operator</strong>
             <span>Kelola data akademik, mahasiswa, dosen, dan jadwal.</span>
             <b>Masuk</b>
