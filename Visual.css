@@ -7998,3 +7998,83 @@ html {
     animation: none;
   }
 }
+
+.community-hero.siakad-hero::after {
+  background-image:
+    linear-gradient(0deg, rgba(8, 27, 52, 0.96) 0%, rgba(8, 27, 52, 0.65) 22%, transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    url("login_mahasiswa.png");
+  background-position: center, 0 0, 0 0, right 12% top;
+  background-size: cover, 44px 44px, 44px 44px, auto 132%;
+  background-repeat: no-repeat, repeat, repeat, no-repeat;
+  opacity: 0.2;
+  mask-image: linear-gradient(90deg, transparent 34%, rgba(0, 0, 0, 0.34) 54%, #000 82%);
+}
+
+body.student-app:not(.admin-app):not(.dosen-app) .student-page-heading:not(.dosen-room-intro) {
+  background-image:
+    linear-gradient(90deg, #0b2842 0%, rgba(11, 40, 66, 0.97) 42%, rgba(11, 40, 66, 0.78) 70%, rgba(11, 40, 66, 0.48) 100%),
+    linear-gradient(0deg, rgba(11, 40, 66, 0.94), rgba(11, 40, 66, 0) 68%),
+    url("login_mahasiswa.png"),
+    linear-gradient(120deg, #0b2842, #104763 62%, #087b83);
+  background-position: center, center, right -8px top, center;
+  background-size: cover, cover, auto 158%, cover;
+  background-repeat: no-repeat;
+}
+
+body.dosen-app .student-page-heading:not(.dosen-room-intro) {
+  background-image:
+    linear-gradient(90deg, #10243f 0%, rgba(16, 36, 63, 0.97) 42%, rgba(16, 36, 63, 0.78) 70%, rgba(16, 36, 63, 0.48) 100%),
+    linear-gradient(0deg, rgba(16, 36, 63, 0.94), rgba(16, 36, 63, 0) 68%),
+    url("login_dosen.png"),
+    linear-gradient(120deg, #10243f, #214a76 62%, #246c66);
+  background-position: center, center, right -8px top, center;
+  background-size: cover, cover, auto 158%, cover;
+  background-repeat: no-repeat;
+}
+
+body.admin-app .admin-heading {
+  background-image:
+    linear-gradient(90deg, #29233d 0%, rgba(41, 35, 61, 0.97) 42%, rgba(41, 35, 61, 0.8) 70%, rgba(41, 35, 61, 0.48) 100%),
+    linear-gradient(0deg, rgba(41, 35, 61, 0.94), rgba(41, 35, 61, 0) 68%),
+    url("login_operator.png"),
+    linear-gradient(120deg, #29233d, #4c3868 62%, #72513e);
+  background-position: center, center, right -8px top, center;
+  background-size: cover, cover, auto 158%, cover;
+  background-repeat: no-repeat;
+}
+
+body.admin-app .admin-heading .home-eyebrow {
+  color: #f3d48e;
+}
+
+body.dosen-dashboard-home .dosen-room-intro {
+  background-image:
+    linear-gradient(90deg, #eaf8f7 0%, rgba(234, 248, 247, 0.96) 52%, rgba(234, 248, 247, 0.58) 100%),
+    linear-gradient(0deg, #eaf8f7 0%, rgba(234, 248, 247, 0) 68%),
+    url("login_dosen.png");
+  background-position: center, center, right -8px top;
+  background-size: cover, cover, auto 225%;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 640px) {
+  .community-hero.siakad-hero::after {
+    background-position: center, 0 0, 0 0, right -110px top;
+    background-size: cover, 44px 44px, 44px 44px, auto 92%;
+    opacity: 0.12;
+  }
+
+  body.student-app:not(.admin-app):not(.dosen-app) .student-page-heading:not(.dosen-room-intro),
+  body.dosen-app .student-page-heading:not(.dosen-room-intro),
+  body.admin-app .admin-heading {
+    background-position: center, center, right -54px top, center;
+    background-size: cover, cover, auto 130%, cover;
+  }
+
+  body.dosen-dashboard-home .dosen-room-intro {
+    background-position: center, center, right -45px top;
+    background-size: cover, cover, auto 190%;
+  }
+}
