@@ -77,13 +77,63 @@ function sendVerificationEmail($recipient, $verificationCode)
     $subject = "Kode verifikasi pendaftaran SIABAK";
     $body = "Kode verifikasi pendaftaran akun SIABAK kamu adalah: " . $verificationCode .
         "\n\nKode berlaku selama 10 menit. Jika kamu tidak meminta kode ini, abaikan email ini.";
+    $escapedVerificationCode = htmlspecialchars(
+        (string) $verificationCode,
+        ENT_QUOTES | ENT_SUBSTITUTE,
+        "UTF-8"
+    );
+    $htmlBody = '<!doctype html><html lang="id"><body style="margin:0;padding:24px;background-color:#f1f6fb;font-family:Arial,Helvetica,sans-serif;color:#17324d;">' .
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr><td align="center">' .
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;border-collapse:collapse;background-color:#ffffff;border:1px solid #dce7f0;border-radius:16px;overflow:hidden;">' .
+        '<tr><td align="center" style="padding:28px 24px 20px;background-color:#fafdff;">' .
+        '<img src="cid:siabak-logo" alt="SIABAK - Sistem Absensi Akademik" width="220" style="display:block;width:220px;max-width:100%;height:auto;border:0;">' .
+        '</td></tr><tr><td style="padding:12px 32px 32px;">' .
+        '<p style="margin:0 0 12px;color:#0b7895;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-align:center;">VERIFIKASI PENDAFTARAN</p>' .
+        '<h1 style="margin:0 0 12px;color:#173b68;font-size:24px;line-height:1.3;text-align:center;">Satu langkah lagi</h1>' .
+        '<p style="margin:0 0 24px;color:#526579;font-size:15px;line-height:1.7;text-align:center;">Masukkan kode berikut untuk melanjutkan pendaftaran akun SIABAK.</p>' .
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr><td align="center" style="padding:18px 12px;background-color:#eff9fc;border:1px solid #ccebf2;border-radius:12px;color:#123d69;font-size:30px;font-weight:bold;letter-spacing:8px;">' .
+        $escapedVerificationCode .
+        '</td></tr></table>' .
+        '<p style="margin:20px 0 0;color:#526579;font-size:14px;line-height:1.7;text-align:center;">Kode ini berlaku selama <strong>10 menit</strong>.</p>' .
+        '<p style="margin:12px 0 0;color:#77889a;font-size:12px;line-height:1.7;text-align:center;">Jika kamu tidak meminta kode ini, abaikan email ini. Jangan bagikan kode verifikasi kepada siapa pun.</p>' .
+        '</td></tr><tr><td style="padding:16px 24px;background-color:#f7fafc;border-top:1px solid #e7eef4;color:#8493a2;font-size:11px;line-height:1.6;text-align:center;">Email otomatis dari SIABAK - Sistem Absensi Akademik</td></tr>' .
+        '</table></td></tr></table></body></html>';
+
+    $logoPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . "Logo SIABAK Akademik Modern.png";
+    if (!is_file($logoPath) || !is_readable($logoPath)) {
+        throw new RuntimeException("The SIABAK email logo is missing or unreadable.");
+    }
+
+    $logoData = file_get_contents($logoPath);
+    if ($logoData === false) {
+        throw new RuntimeException("Could not read the SIABAK email logo.");
+    }
+
+    $relatedBoundary = "siabak_" . bin2hex(random_bytes(16));
+    $alternativeBoundary = "siabak_alt_" . bin2hex(random_bytes(16));
     $mimeMessage = "From: " . $senderName . " <" . $senderEmail . ">\r\n" .
         "To: " . $recipient . "\r\n" .
         "Subject: " . $subject . "\r\n" .
         "MIME-Version: 1.0\r\n" .
+        "Content-Type: multipart/related; boundary=\"" . $relatedBoundary . "\"; type=\"multipart/alternative\"\r\n\r\n" .
+        "--" . $relatedBoundary . "\r\n" .
+        "Content-Type: multipart/alternative; boundary=\"" . $alternativeBoundary . "\"\r\n\r\n" .
+        "--" . $alternativeBoundary . "\r\n" .
         "Content-Type: text/plain; charset=UTF-8\r\n" .
         "Content-Transfer-Encoding: base64\r\n\r\n" .
-        chunk_split(base64_encode($body), 76, "\r\n");
+        chunk_split(base64_encode($body), 76, "\r\n") .
+        "--" . $alternativeBoundary . "\r\n" .
+        "Content-Type: text/html; charset=UTF-8\r\n" .
+        "Content-Transfer-Encoding: base64\r\n\r\n" .
+        chunk_split(base64_encode($htmlBody), 76, "\r\n") .
+        "--" . $alternativeBoundary . "--\r\n" .
+        "--" . $relatedBoundary . "\r\n" .
+        "Content-Type: image/png; name=\"siabak-logo.png\"\r\n" .
+        "Content-Transfer-Encoding: base64\r\n" .
+        "Content-ID: <siabak-logo>\r\n" .
+        "Content-Disposition: inline; filename=\"siabak-logo.png\"\r\n\r\n" .
+        chunk_split(base64_encode($logoData), 76, "\r\n") .
+        "--" . $relatedBoundary . "--\r\n";
     $rawMessage = rtrim(strtr(base64_encode($mimeMessage), "+/", "-_"), "=");
 
     $messageHandle = curl_init("https://gmail.googleapis.com/gmail/v1/users/me/messages/send");
