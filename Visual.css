@@ -6420,3 +6420,87 @@ body.dashboard-menu-open .dashboard-menu-backdrop {
     transition: none;
   }
 }
+
+.attendance-role-strip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 9px;
+}
+
+.attendance-role-strip > p {
+  margin: 0;
+  color: #638091;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.attendance-role-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.attendance-role-chip {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border: 1px solid #dfeaec;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #244b60;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 5px 14px rgba(14, 56, 83, 0.06);
+}
+
+.attendance-role-avatar {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #eaf3f7;
+}
+
+.attendance-role-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.38);
+  transform-origin: center 12%;
+}
+
+@media (max-width: 640px) {
+  .attendance-orbit {
+    width: min(100%, 190px);
+  }
+
+  .attendance-role-list {
+    gap: 5px;
+  }
+
+  .attendance-role-chip {
+    gap: 4px;
+    padding: 4px 5px;
+    font-size: 9px;
+  }
+
+  .attendance-role-avatar {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attendance-role-avatar img {
+    transform: none;
+  }
+}
