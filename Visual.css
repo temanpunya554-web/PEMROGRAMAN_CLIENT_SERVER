@@ -8001,14 +8001,15 @@ html {
 
 .community-hero.siakad-hero::after {
   background-image:
-    linear-gradient(0deg, rgba(8, 27, 52, 0.96) 0%, rgba(8, 27, 52, 0.65) 22%, transparent 60%),
+    linear-gradient(90deg, rgba(6, 24, 44, 0.88) 0%, rgba(6, 24, 44, 0.7) 38%, rgba(6, 24, 44, 0.34) 68%, rgba(6, 24, 44, 0.16) 100%),
+    linear-gradient(0deg, rgba(8, 27, 52, 0.78) 0%, transparent 62%),
     linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     url("background-kampus-siabak.png");
-  background-position: center, 0 0, 0 0, right 12% top;
-  background-size: cover, 44px 44px, 44px 44px, cover;
-  background-repeat: no-repeat, repeat, repeat, no-repeat;
-  opacity: 0.31;
+  background-position: center, center, 0 0, 0 0, right 12% top;
+  background-size: cover, cover, 44px 44px, 44px 44px, cover;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
+  opacity: 1;
   mask-image: linear-gradient(90deg, transparent 34%, rgba(0, 0, 0, 0.34) 54%, #000 82%);
 }
 
@@ -8061,9 +8062,15 @@ body.dosen-dashboard-home .dosen-room-intro {
 
 @media (max-width: 640px) {
   .community-hero.siakad-hero::after {
-    background-position: center, 0 0, 0 0, center top;
-    background-size: cover, 44px 44px, 44px 44px, auto 68%;
-    opacity: 0.18;
+    background-image:
+      linear-gradient(90deg, rgba(6, 24, 44, 0.9) 0%, rgba(6, 24, 44, 0.78) 42%, rgba(6, 24, 44, 0.58) 74%, rgba(6, 24, 44, 0.48) 100%),
+      linear-gradient(0deg, rgba(8, 27, 52, 0.84) 0%, rgba(8, 27, 52, 0.18) 68%),
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      url("background-kampus-siabak.png");
+    background-position: center, center, 0 0, 0 0, center top;
+    background-size: cover, cover, 44px 44px, 44px 44px, auto 68%;
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.22), #000 72%);
   }
 
   body.student-app:not(.admin-app):not(.dosen-app) .student-page-heading:not(.dosen-room-intro),
@@ -8076,5 +8083,112 @@ body.dosen-dashboard-home .dosen-room-intro {
   body.dosen-dashboard-home .dosen-room-intro {
     background-position: center, center, right -45px top;
     background-size: cover, cover, auto 190%;
+  }
+}
+
+.community-hero.siakad-hero {
+  background:
+    radial-gradient(ellipse at 83% 18%, rgba(255, 179, 91, 0.16), transparent 26%),
+    radial-gradient(ellipse at 6% 100%, rgba(33, 180, 193, 0.3), transparent 42%),
+    linear-gradient(125deg, #07182e 0%, #0c2d4d 57%, #0e5368 100%);
+}
+
+.community-hero.siakad-hero::before {
+  border-color: rgba(255, 202, 117, 0.2);
+  box-shadow:
+    0 0 0 52px rgba(125, 230, 227, 0.035),
+    0 0 0 112px rgba(255, 202, 117, 0.035),
+    0 0 0 190px rgba(125, 230, 227, 0.025);
+}
+
+.community-hero-copy .home-eyebrow {
+  border-color: rgba(255, 202, 117, 0.35);
+  background: rgba(255, 179, 91, 0.1);
+  color: #ffe2ad;
+}
+
+.community-hero-copy h1 span {
+  background: linear-gradient(100deg, #8ff3df 0%, #7de6e3 48%, #ffd17f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.community-hero .siakad-primary {
+  border-color: rgba(255, 244, 218, 0.7);
+  background: linear-gradient(120deg, #ff805b, #ffbd59);
+  color: #17314a;
+  box-shadow: 0 14px 32px rgba(236, 115, 67, 0.35), inset 0 1px rgba(255, 255, 255, 0.48);
+}
+
+.community-hero .siakad-primary:hover {
+  background: linear-gradient(120deg, #ff9368, #ffd071);
+  box-shadow: 0 18px 38px rgba(236, 115, 67, 0.42), inset 0 1px rgba(255, 255, 255, 0.56);
+}
+
+.attendance-visual {
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 38px 96px rgba(0, 8, 28, 0.36), 0 2px 6px rgba(255, 255, 255, 0.32) inset;
+  transform: rotate(1.1deg);
+}
+
+.attendance-visual:hover {
+  transform: rotate(0) translateY(-7px);
+}
+
+.home-page:not(.student-app) .feature-card {
+  --landing-feature-accent: #0d9993;
+  --landing-feature-accent-light: #58c8bf;
+  --landing-feature-tint: #e4fbf7;
+  --landing-feature-border: #c9eeea;
+  --landing-feature-glow: rgba(13, 153, 147, 0.12);
+  border-color: var(--landing-feature-border);
+}
+
+.home-page:not(.student-app) .feature-card:nth-child(2) {
+  --landing-feature-accent: #d65b42;
+  --landing-feature-accent-light: #f09a7c;
+  --landing-feature-tint: #fff0e8;
+  --landing-feature-border: #f5d0c3;
+  --landing-feature-glow: rgba(214, 91, 66, 0.12);
+}
+
+.home-page:not(.student-app) .feature-card:nth-child(3) {
+  --landing-feature-accent: #426fce;
+  --landing-feature-accent-light: #89a9ee;
+  --landing-feature-tint: #edf2ff;
+  --landing-feature-border: #d5e0fc;
+  --landing-feature-glow: rgba(66, 111, 206, 0.12);
+}
+
+.home-page:not(.student-app) .feature-card::before {
+  background: linear-gradient(90deg, var(--landing-feature-accent), var(--landing-feature-accent-light));
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.home-page:not(.student-app) .feature-card-index {
+  border-color: var(--landing-feature-border);
+  background: var(--landing-feature-tint);
+  color: var(--landing-feature-accent);
+  box-shadow: 0 8px 18px var(--landing-feature-glow);
+}
+
+.home-page:not(.student-app) .feature-card:hover {
+  border-color: var(--landing-feature-accent-light);
+  box-shadow: 0 25px 52px var(--landing-feature-glow);
+}
+
+@media (max-width: 640px) {
+  .attendance-visual {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attendance-visual,
+  .attendance-visual:hover {
+    transform: none;
+    transition: none;
   }
 }
