@@ -8004,11 +8004,11 @@ html {
     linear-gradient(0deg, rgba(8, 27, 52, 0.96) 0%, rgba(8, 27, 52, 0.65) 22%, transparent 60%),
     linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    url("login_mahasiswa.png");
+    url("background-kampus-siabak.png");
   background-position: center, 0 0, 0 0, right 12% top;
-  background-size: cover, 44px 44px, 44px 44px, auto 132%;
+  background-size: cover, 44px 44px, 44px 44px, cover;
   background-repeat: no-repeat, repeat, repeat, no-repeat;
-  opacity: 0.2;
+  opacity: 0.31;
   mask-image: linear-gradient(90deg, transparent 34%, rgba(0, 0, 0, 0.34) 54%, #000 82%);
 }
 
@@ -8061,9 +8061,9 @@ body.dosen-dashboard-home .dosen-room-intro {
 
 @media (max-width: 640px) {
   .community-hero.siakad-hero::after {
-    background-position: center, 0 0, 0 0, right -110px top;
-    background-size: cover, 44px 44px, 44px 44px, auto 92%;
-    opacity: 0.12;
+    background-position: center, 0 0, 0 0, center top;
+    background-size: cover, 44px 44px, 44px 44px, auto 68%;
+    opacity: 0.18;
   }
 
   body.student-app:not(.admin-app):not(.dosen-app) .student-page-heading:not(.dosen-room-intro),
