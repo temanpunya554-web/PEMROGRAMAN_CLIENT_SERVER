@@ -8192,3 +8192,81 @@ body.dosen-dashboard-home .dosen-room-intro {
     transition: none;
   }
 }
+
+@keyframes siabak-status-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 8px 18px rgba(8, 139, 135, 0.1);
+  }
+
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 11px 26px rgba(8, 139, 135, 0.2);
+  }
+}
+
+@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
+  .visual-shield {
+    animation: siabak-status-pulse 3s ease-in-out infinite;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-page:not(.student-app) .attendance-role-profile {
+    transform-origin: center bottom;
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile:hover {
+    z-index: 2;
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile-student:hover {
+    transform: translateY(-7px) scale(1.045) rotate(-1deg);
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile-lecturer:hover {
+    transform: translateY(-8px) scale(1.055);
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile-operator:hover {
+    transform: translateY(-7px) scale(1.045) rotate(1deg);
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile:hover .attendance-role-profile-art img {
+    filter: saturate(1.12);
+    transform: scale(1.1);
+  }
+
+  .student-dashboard-home .student-summary-card:hover,
+  .admin-dashboard-home .admin-stat-card:hover,
+  .dosen-dashboard-home .room-card:hover {
+    transform: translateY(-6px) scale(1.012);
+  }
+}
+
+@media (max-width: 640px) {
+  .attendance-visual {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attendance-visual,
+  .attendance-visual:hover,
+  .visual-shield,
+  .home-page:not(.student-app) .attendance-role-profile:hover,
+  .student-dashboard-home .student-summary-card:hover,
+  .admin-dashboard-home .admin-stat-card:hover,
+  .dosen-dashboard-home .room-card:hover {
+    animation: none;
+    transform: none;
+    transition: none;
+    translate: none;
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile:hover .attendance-role-profile-art img {
+    filter: none;
+    transform: none;
+  }
+}
